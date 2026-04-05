@@ -1,0 +1,3294 @@
+Executable      : siesta
+Version         : 5.4.2
+Architecture    : x86_64
+Compiler version: GNU-14.3.0
+Compiler flags  : -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem <prefix>/include -I<prefix>/_build_env/include -fdebug-prefix-map=<prefix>/work=/usr/local/src/conda/siesta-5.4.2 -fdebug-prefix-map=<prefix>=/usr/local/src/conda-prefix -I<prefix>/lib -fallow-argument-mismatch -O3
+Parallelisations: none
+NetCDF support
+NetCDF-4 support
+Lua support
+DFT-D3 support
+
+Runtime information:
+* Directory : /home/UAB/1665813/Documents/Entrega 4 (vx=-0,6)
+* Running in serial mode.
+>> Start of run:   5-APR-2026  12:44:48
+
+                           *********************** 
+                           *  WELCOME TO SIESTA  * 
+                           *********************** 
+
+ NOTE: Siesta V5 introduces some new defaults for basis-set generation
+ NOTE: which might lead to slightly different numerical results.
+ NOTE: Please see the manual for full details and compatibility measures.
+
+
+reinit: Reading from file MD.fdf
+
+reinit: -----------------------------------------------------------------------
+reinit: System Name: 
+reinit: -----------------------------------------------------------------------
+reinit: System Label: xoc
+reinit: -----------------------------------------------------------------------
+
+initatom: Reading input for the pseudopotentials and atomic orbitals ----------
+Species number:   1 Atomic number:    8 Label: O
+Species number:   2 Atomic number:    1 Label: H
+
+Ground state valence configuration (from tables):   2s02  2p04  3d00  4f00
+Ground state valence configuration (from tables):   1s01  2p00  3d00  4f00
+
+---- Processing specs for species: O
+Reading pseudopotential information in PSML from:
+  O.psml
+PSML file version: 1.1
+Using libxc ids:  101 130
+GGA--PBE XC_GGA_X_PBE--XC_GGA_C_PBE pb
+PSML uuid: 3cff85a0-be41-11e7-6c5c-1b1fe64d18ef
+
+---- Processing specs for species: H
+Reading pseudopotential information in PSML from:
+  H.psml
+PSML file version: 1.1
+Using libxc ids:  101 130
+GGA--PBE XC_GGA_X_PBE--XC_GGA_C_PBE pb
+PSML uuid: f95fa9b0-be40-11e7-634a-9594ffff953f
+
+---- Pseudopotential check for O 
+
+Pseudized shells:
+2s( 2.00) rc: 1.36
+2p( 4.00) rc: 1.46
+3d( 0.00) rc: 1.26
+Valence configuration for ps generation: 2s:2p: Total charge:   6.000000
+
+---- Pseudopotential check for H 
+
+Pseudized shells:
+1s( 1.00) rc: 1.01
+2p( 0.00) rc: 0.71
+Valence configuration for ps generation: 1s: Total charge:   1.000000
+For O, standard SIESTA heuristics set lmxkb to 3
+ (one more than the basis l, including polarization orbitals).
+Use PS.lmax or PS.KBprojectors blocks to override.
+For H, standard SIESTA heuristics set lmxkb to 2
+ (one more than the basis l, including polarization orbitals).
+Use PS.lmax or PS.KBprojectors blocks to override.
+O pseudopotential only contains V_ls up to l=2 -- lmxkb reset.
+H pseudopotential only contains V_ls up to l=1 -- lmxkb reset.
+
+<basis_specs>
+===============================================================================
+O                    Z=   8    Mass=  15.999        Charge= 0.17977+309
+Lmxo=2 Lmxkb= 2    BasisType=split      Semic=F
+L=0  Nsemic=0  Cnfigmx=2
+          i=1  nzeta=1  polorb=0  (2s)
+            splnorm:   0.15000    
+               vcte:    40.000    
+               rinn:  -0.90000    
+               qcoe:    0.0000    
+               qyuk:    0.0000    
+               qwid:   0.10000E-01
+                rcs:    0.0000    
+            lambdas:    1.0000    
+L=1  Nsemic=0  Cnfigmx=2
+          i=1  nzeta=1  polorb=1  (2p)  (to be polarized perturbatively)
+            splnorm:   0.15000    
+               vcte:    40.000    
+               rinn:  -0.90000    
+               qcoe:    0.0000    
+               qyuk:    0.0000    
+               qwid:   0.10000E-01
+                rcs:    0.0000    
+            lambdas:    1.0000    
+L=2  Nsemic=0  Cnfigmx=3
+          i=1  nzeta=0  polorb=0  (3d)  (perturbative polarization orbital) (from 2p)
+-------------------------------------------------------------------------------
+L=0  Nkbl=1  erefs: 0.17977+309
+L=1  Nkbl=1  erefs: 0.17977+309
+L=2  Nkbl=1  erefs: 0.17977+309
+===============================================================================
+</basis_specs>
+
+Using PAO.SplitTailNorm
+atom: Called for O                     (Z =   8)
+Maximum radius (at nrval) set to   50.00000 8518
+
+read_vps: Pseudopotential generation method:
+read_vps: ONCVPSP-3.Hamann's oncvpsp                        
+Valence charge in pseudo generation:    6.00000
+
+read_vps: Pseudopotential includes a core correction:
+read_vps: Pseudo-core for xc-correction
+
+xc_check: Exchange-correlation functional:
+xc_check: GGA Perdew, Burke & Ernzerhof 1996
+Got Vlocal (oncv-fit) from psml data
+Choosing vlocal chloc cutoff:  6.020499
+qtot up to nchloc:    6.00001015
+atom: Maximum radius for chlocal:    6.02050
+atom: Maximum radius for r*vlocal+2*Zval:    6.02050
+Reading KB projs from O psml data
+Using scalar-relativistic projectors in PSML file
+
+PSML: Kleinman-Bylander projectors: 
+   l= 0   rc=  1.372412   Ekb= 12.113471
+   l= 0   rc=  1.372412   Ekb=  1.648048
+   l= 1   rc=  1.474132   Ekb= -9.434259
+   l= 1   rc=  1.474132   Ekb= -2.298541
+   l= 2   rc=  1.277664   Ekb= -2.663910
+
+PSML: Total number of  Kleinman-Bylander projectors:  13
+atom: -------------------------------------------------------------------------
+
+atom: SANKEY-TYPE ORBITALS:
+
+SPLIT: Orbitals with angular momentum L= 0
+
+SPLIT: Basis orbitals for state 2s
+
+SPLIT: PAO cut-off radius determined from an
+SPLIT: energy shift=  0.000735 Ry
+Split based on tail norm
+
+   izeta = 1
+                 lambda =    1.000000
+                     rc =    4.566021
+                 energy =   -1.760280
+                kinetic =    1.535743
+    potential(screened) =   -3.296022
+       potential(ionic) =  -11.142033
+
+SPLIT: Orbitals with angular momentum L= 1
+
+SPLIT: Basis orbitals for state 2p
+
+SPLIT: PAO cut-off radius determined from an
+SPLIT: energy shift=  0.000735 Ry
+Split based on tail norm
+
+   izeta = 1
+                 lambda =    1.000000
+                     rc =    5.912921
+                 energy =   -0.662875
+                kinetic =    4.463269
+    potential(screened) =   -5.126144
+       potential(ionic) =  -12.659411
+
+POLgen: Perturbative polarization orbital with L=  2
+
+POLgen: Polarization orbital for state 2p
+Split based on tail norm
+
+   izeta = 1
+                     rc =    5.912921
+                 energy =    1.865729
+                kinetic =    3.536681
+    potential(screened) =   -1.670952
+       potential(ionic) =   -7.378590
+atom: Total number of Sankey-type orbitals:  9
+
+atm_pop: Valence configuration (for local Pseudopot. screening):
+ 2s( 2.00)                                                            
+ 2p( 4.00)                                                            
+ 3d( 0.00)                                                            
+Vna: chval, zval:    6.00000   6.00000
+
+Vna:  Cut-off radius for the neutral-atom potential:   5.912921
+comcore: Pseudo-core radius Rcore=  1.354557
+
+atom: _________________________________________________________________________
+
+<basis_specs>
+===============================================================================
+H                    Z=   1    Mass=  1.0080        Charge= 0.17977+309
+Lmxo=1 Lmxkb= 1    BasisType=split      Semic=F
+L=0  Nsemic=0  Cnfigmx=1
+          i=1  nzeta=1  polorb=1  (1s)  (to be polarized perturbatively)
+            splnorm:   0.15000    
+               vcte:    40.000    
+               rinn:  -0.90000    
+               qcoe:    0.0000    
+               qyuk:    0.0000    
+               qwid:   0.10000E-01
+                rcs:    0.0000    
+            lambdas:    1.0000    
+L=1  Nsemic=0  Cnfigmx=2
+          i=1  nzeta=0  polorb=0  (2p)  (perturbative polarization orbital) (from 1s)
+-------------------------------------------------------------------------------
+L=0  Nkbl=1  erefs: 0.17977+309
+L=1  Nkbl=1  erefs: 0.17977+309
+===============================================================================
+</basis_specs>
+
+Using PAO.SplitTailNorm
+atom: Called for H                     (Z =   1)
+Maximum radius (at nrval) set to   50.00000 8518
+
+read_vps: Pseudopotential generation method:
+read_vps: ONCVPSP-3.Hamann's oncvpsp                        
+Valence charge in pseudo generation:    1.00000
+
+xc_check: Exchange-correlation functional:
+xc_check: GGA Perdew, Burke & Ernzerhof 1996
+Got Vlocal (oncv-fit) from psml data
+Choosing vlocal chloc cutoff:  1.926399
+qtot up to nchloc:    0.99999831
+atom: Maximum radius for chlocal:    1.92640
+atom: Maximum radius for r*vlocal+2*Zval:    1.92640
+Reading KB projs from H psml data
+Using scalar-relativistic projectors in PSML file
+
+PSML: Kleinman-Bylander projectors: 
+   l= 0   rc=  1.022342   Ekb= -3.402247
+   l= 0   rc=  1.022342   Ekb= -1.068968
+   l= 1   rc=  0.714575   Ekb= -1.006642
+
+PSML: Total number of  Kleinman-Bylander projectors:   5
+atom: -------------------------------------------------------------------------
+
+atom: SANKEY-TYPE ORBITALS:
+
+SPLIT: Orbitals with angular momentum L= 0
+
+SPLIT: Basis orbitals for state 1s
+
+SPLIT: PAO cut-off radius determined from an
+SPLIT: energy shift=  0.000735 Ry
+Split based on tail norm
+
+   izeta = 1
+                 lambda =    1.000000
+                     rc =    7.238756
+                 energy =   -0.476315
+                kinetic =    0.887622
+    potential(screened) =   -1.363936
+       potential(ionic) =   -1.882865
+
+POLgen: Perturbative polarization orbital with L=  1
+
+POLgen: Polarization orbital for state 1s
+Split based on tail norm
+
+   izeta = 1
+                     rc =    7.238756
+                 energy =    0.508786
+                kinetic =    1.081322
+    potential(screened) =   -0.572537
+       potential(ionic) =   -1.035092
+atom: Total number of Sankey-type orbitals:  4
+
+atm_pop: Valence configuration (for local Pseudopot. screening):
+ 1s( 1.00)                                                            
+ 2p( 0.00)                                                            
+Vna: chval, zval:    1.00000   1.00000
+
+Vna:  Cut-off radius for the neutral-atom potential:   7.238756
+
+atom: _________________________________________________________________________
+
+prinput: Basis input 
+
+PAO.BasisType split     
+
+%block ChemicalSpeciesLabel
+    1    8 O                       # Species index, atomic number, species label
+    2    1 H                       # Species index, atomic number, species label
+%endblock ChemicalSpeciesLabel
+
+%block PAO.Basis                 # Define Basis set
+# WARNING: This information might be incomplete!
+O                     2                    # Species label, number of l-shells
+ n=2   0   1                         # n, l, Nzeta 
+   4.566   
+   1.000   
+ n=2   1   1 P   1                   # n, l, Nzeta, Polarization, NzetaPol
+   5.913   
+   1.000   
+H                     1                    # Species label, number of l-shells
+ n=1   0   1 P   1                   # n, l, Nzeta, Polarization, NzetaPol
+   7.239   
+   1.000   
+%endblock PAO.Basis
+
+prinput: ----------------------------------------------------------------------
+
+Dumping basis to NetCDF file O.ion.nc
+Dumping basis to NetCDF file H.ion.nc
+coor:   Atomic-coordinates input format  =     Cartesian coordinates
+coor:                                          (in Angstroms)
+
+ioxv: Reading coordinates and velocities from file
+! Info in XV file prevails over previous structure input
+WARNING: xoc.VERLET_RESTART not found--reading only XV file and moving back 1 time step using Euler
+
+siesta: Atomic coordinates (Bohr) and species
+siesta:     -5.90716   0.01470  -0.00291  1        1
+siesta:     -3.54056  -0.01463   0.00294  1        2
+siesta:      4.77451   0.03301   0.05093  2        3
+siesta:      6.50366  -0.03382  -0.05094  2        4
+
+siesta: System type = molecule  
+
+initatomlists: Number of atoms, orbitals, and projectors:      4    26    36
+
+coxmol: Writing XMOL coordinates into file xoc.xyz                                                                                                                                                                                                                             
+
+siesta: ******************** Simulation parameters ****************************
+siesta:
+siesta: The following are some of the parameters of the simulation.
+siesta: A complete list of the parameters used, including default values,
+siesta: can be found in file out.fdf
+siesta:
+redata: Spin configuration                          = none
+redata: Number of spin components                   = 1
+redata: Time-Reversal Symmetry                      = T
+redata: Spin spiral                                 = F
+redata: Long output                                 =   F
+redata: Number of Atomic Species                    =        2
+redata: Charge density info will appear in .RHO file
+redata: Write Mulliken charges (when)               = none
+redata: Write Mulliken Pop.                         = NO
+redata: Write Hirshfeld charges (when)              = none
+redata: Write Voronoi charges (when)                = none
+redata: Write spin charge (when)                    = none
+redata: Matel table size (NRTAB)                    =     1024
+redata: Mesh Cutoff                                 =   300.0000 Ry
+redata: Net charge of the system                    =     0.0000 |e|
+redata: Min. number of SCF Iter                     =        0
+redata: Max. number of SCF Iter                     =     1000
+redata: SCF convergence failure will abort job
+redata: SCF mix quantity                            = Hamiltonian
+redata: Mix DM or H after convergence               =   F
+redata: Recompute H after scf cycle                 =   F
+redata: Mix DM in first SCF step                    =   T
+redata: Write Pulay info on disk                    =   F
+redata: New DM Occupancy tolerance                  = 0.000000000001
+redata: No kicks to SCF
+redata: DM Mixing Weight for Kicks                  =     0.5000
+redata: Require Harris convergence for SCF          =   F
+redata: Harris energy tolerance for SCF             =     0.000100 eV
+redata: Require DM convergence for SCF              =   T
+redata: DM tolerance for SCF                        =     0.001000
+redata: Require EDM convergence for SCF             =   F
+redata: EDM tolerance for SCF                       =     0.001000 eV
+redata: Require H convergence for SCF               =   T
+redata: Hamiltonian tolerance for SCF               =     0.001000 eV
+redata: Require (free) Energy convergence for SCF   =   F
+redata: (free) Energy tolerance for SCF             =     0.000100 eV
+redata: Using DFT-D3 dispersion                     =   F
+redata: Using Saved Data (generic)                  =   F
+redata: Use continuation files for DM               =   T
+redata: Neglect nonoverlap interactions             =   F
+redata: Method of Calculation                       = Diagonalization
+redata: Electronic Temperature                      =   300.0000 K
+redata: Fix the spin of the system                  =   F
+redata: Max. number of TDED Iter                    =        1
+redata: Number of TDED substeps                     =        3
+redata: Dynamics option                             = Verlet MD run
+redata: Initial MD time step                        =        1
+redata:   Final MD time step                        =       20
+redata: Length of MD time step                      =     1.0000 fs
+redata: Initial Temperature of MD run               =     0.0000 K
+redata: Perform a MD quench                         =   F
+mix.SCF: Pulay mixing                            = Pulay
+mix.SCF:    Variant                              = stable
+mix.SCF:    History steps                        = 2
+mix.SCF:    Linear mixing weight                 =     0.020000
+mix.SCF:    Mixing weight                        =     0.020000
+mix.SCF:    SVD condition                        = 0.1000E-07
+redata: Save all siesta data in one NC              =   F
+redata: ***********************************************************************
+
+%block SCF.Mixers
+  Pulay
+%endblock SCF.Mixers
+
+%block SCF.Mixer.Pulay
+  # Mixing method
+  method pulay
+  variant stable
+
+  # Mixing options
+  weight 0.0200
+  weight.linear 0.0200
+  history 2
+%endblock SCF.Mixer.Pulay
+
+Size of DM history Fstack: 1
+Total number of electrons:    14.000000
+Total ionic charge:    14.000000
+
+siesta: k-grid: Number of k-points = 1
+siesta: k-point is Gamma-only
+
+diag: Algorithm                                     = D&C
+diag: Used triangular part                          = Lower
+diag: Absolute tolerance                            =  0.100E-15
+diag: Orthogonalization factor                      =  0.100E-05
+diag: Memory factor                                 =  1.0000
+
+
+ts: **************************************************************
+ts: Save H and S matrices                           =    F
+ts: Save TSHS files in MD/FC simulation             =    F
+ts: Save DM and EDM matrices                        =    F
+ts: Only save the overlap matrix S                  =    F
+ts: **************************************************************
+
+************************ Begin: TS CHECKS AND WARNINGS ************************
+************************ End: TS CHECKS AND WARNINGS **************************
+
+
+                     ====================================
+                        Begin MD step =      1
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 1
+  <sparsity:sparsity for geom step 1
+    nrows_g=26 nrows=26 sparsity=.9882 nnzs=668, refcount: 7>
+  <dData1D:(new from dSpData1D) n=668, refcount: 1>
+refcount: 1>
+new_DM -- step:     1
+Initializing Density Matrix...
+
+Attempting to read DM from file... Failed...
+DM filled with atomic data:
+<dSpData2D:DM initialized from atoms
+  <sparsity:sparsity for geom step 1
+    nrows_g=26 nrows=26 sparsity=.9882 nnzs=668, refcount: 8>
+  <dData2D:DM n=668 m=1, refcount: 1>
+refcount: 1>
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      22
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+stepf: Fermi-Dirac step function
+
+siesta: Program's energy decomposition (eV):
+siesta: Ebs     =      -231.205758
+siesta: Eions   =      1373.261630
+siesta: Ena     =       215.531509
+siesta: Ekin    =       578.690259
+siesta: Enl     =      -123.947552
+siesta: Eso     =         0.000000
+siesta: Edftu   =         0.000000
+siesta: DEna    =        10.177000
+siesta: DUscf   =         1.300361
+siesta: DUext   =         0.000000
+siesta: Ex      =      -216.772878
+siesta: Ec      =       -14.494073
+siesta: Exc     =      -231.266952
+siesta: EbV     =         0.000000
+siesta: eta*DQ  =         0.000000
+siesta: Emadel  =         0.000000
+siesta: Emeta   =         0.000000
+siesta: Emolmec =         0.000000
+siesta: Ekinion =         0.000000
+siesta: Eharris =      -922.303675
+siesta: Etot    =      -922.777005
+siesta: FreeEng =      -922.848682
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -922.303675     -922.777005     -922.848682  0.822163 -6.412749  1.940586
+timer: Routine,Calls,Time,% = IterSCF        1       1.181  32.00
+   scf:    2     -922.808556     -922.792828     -922.864505  0.002006 -6.438438  1.882314
+   scf:    3     -923.177501     -923.031988     -923.103664  0.066276 -7.244152  0.123792
+   scf:    4     -923.032168     -923.032080     -923.103757  0.000602 -7.239452  0.122571
+   scf:    5     -923.032383     -923.032240     -923.103917  0.001316 -7.230059  0.119930
+   scf:    6     -923.032384     -923.032314     -923.103991  0.000542 -7.226104  0.120062
+   scf:    7     -923.032537     -923.032433     -923.104110  0.000896 -7.218119  0.117347
+   scf:    8     -923.032532     -923.032484     -923.104161  0.000237 -7.214824  0.116278
+   scf:    9     -923.032614     -923.032554     -923.104231  0.000513 -7.208431  0.114555
+   scf:   10     -923.032609     -923.032583     -923.104260  0.000308 -7.205887  0.110059
+   scf:   11     -923.032627     -923.032608     -923.104285  0.000589 -7.201585  0.097456
+   scf:   12     -923.032628     -923.032618     -923.104295  0.000302 -7.200180  0.087539
+   scf:   13     -923.032617     -923.032619     -923.104296  0.000589 -7.198459  0.067614
+   scf:   14     -923.032629     -923.032624     -923.104301  0.000366 -7.198421  0.065093
+   scf:   15     -923.032629     -923.032627     -923.104304  0.000679 -7.199119  0.058682
+   scf:   16     -923.032649     -923.032639     -923.104316  0.000367 -7.200159  0.053727
+   scf:   17     -923.032676     -923.032658     -923.104335  0.000648 -7.202507  0.046375
+   scf:   18     -923.032695     -923.032677     -923.104354  0.000309 -7.204084  0.047397
+   scf:   19     -923.032742     -923.032711     -923.104388  0.000545 -7.207233  0.051335
+   scf:   20     -923.032754     -923.032733     -923.104410  0.000231 -7.208908  0.053033
+   scf:   21     -923.032807     -923.032772     -923.104449  0.000432 -7.212226  0.054995
+   scf:   22     -923.032811     -923.032792     -923.104469  0.000186 -7.213768  0.054636
+   scf:   23     -923.032859     -923.032827     -923.104504  0.000365 -7.216883  0.052778
+   scf:   24     -923.032858     -923.032843     -923.104520  0.000146 -7.218222  0.052272
+   scf:   25     -923.032892     -923.032869     -923.104546  0.000284 -7.220932  0.052213
+   scf:   26     -923.032890     -923.032880     -923.104557  0.000117 -7.222050  0.050894
+   scf:   27     -923.032904     -923.032893     -923.104570  0.000232 -7.224183  0.048698
+   scf:   28     -923.032903     -923.032898     -923.104575  0.000128 -7.225008  0.046377
+   scf:   29     -923.032902     -923.032901     -923.104578  0.000261 -7.226355  0.040407
+   scf:   30     -923.032901     -923.032901     -923.104578  0.000138 -7.226753  0.036020
+   scf:   31     -923.032895     -923.032898     -923.104575  0.000249 -7.227171  0.033150
+   scf:   32     -923.032898     -923.032898     -923.104575  0.000160 -7.227083  0.032421
+   scf:   33     -923.032897     -923.032898     -923.104575  0.000301 -7.226661  0.030138
+   scf:   34     -923.032903     -923.032900     -923.104577  0.000171 -7.226207  0.028055
+   scf:   35     -923.032911     -923.032906     -923.104583  0.000300 -7.225258  0.023793
+   scf:   36     -923.032916     -923.032911     -923.104588  0.000149 -7.224654  0.021121
+   scf:   37     -923.032929     -923.032920     -923.104597  0.000258 -7.223520  0.022515
+   scf:   38     -923.032932     -923.032926     -923.104603  0.000113 -7.222942  0.023361
+   scf:   39     -923.032946     -923.032937     -923.104614  0.000207 -7.221862  0.024343
+   scf:   40     -923.032947     -923.032942     -923.104619  0.000091 -7.221390  0.024221
+   scf:   41     -923.032959     -923.032951     -923.104628  0.000177 -7.220492  0.024183
+   scf:   42     -923.032958     -923.032955     -923.104632  0.000073 -7.220146  0.024475
+   scf:   43     -923.032966     -923.032961     -923.104638  0.000142 -7.219501  0.024487
+   scf:   44     -923.032966     -923.032963     -923.104640  0.000057 -7.219290  0.023901
+   scf:   45     -923.032969     -923.032966     -923.104643  0.000111 -7.218958  0.022301
+   scf:   46     -923.032968     -923.032967     -923.104644  0.000057 -7.218908  0.021015
+   scf:   47     -923.032967     -923.032967     -923.104644  0.000116 -7.218935  0.017888
+   scf:   48     -923.032967     -923.032967     -923.104644  0.000062 -7.219074  0.015736
+   scf:   49     -923.032964     -923.032966     -923.104643  0.000113 -7.219448  0.015312
+   scf:   50     -923.032965     -923.032965     -923.104642  0.000063 -7.219751  0.015254
+   scf:   51     -923.032964     -923.032964     -923.104641  0.000123 -7.220357  0.014703
+   scf:   52     -923.032965     -923.032965     -923.104642  0.000074 -7.220731  0.013968
+   scf:   53     -923.032967     -923.032966     -923.104643  0.000130 -7.221390  0.012351
+   scf:   54     -923.032968     -923.032967     -923.104644  0.000067 -7.221727  0.011228
+   scf:   55     -923.032971     -923.032969     -923.104646  0.000116 -7.222293  0.009570
+   scf:   56     -923.032972     -923.032971     -923.104648  0.000053 -7.222535  0.009967
+   scf:   57     -923.032976     -923.032973     -923.104650  0.000095 -7.222937  0.010710
+   scf:   58     -923.032976     -923.032975     -923.104652  0.000044 -7.223074  0.011265
+   scf:   59     -923.032979     -923.032977     -923.104654  0.000085 -7.223290  0.012079
+   scf:   60     -923.032979     -923.032978     -923.104655  0.000036 -7.223329  0.012162
+   scf:   61     -923.032981     -923.032980     -923.104657  0.000072 -7.223350  0.012059
+   scf:   62     -923.032981     -923.032980     -923.104657  0.000029 -7.223294  0.011737
+   scf:   63     -923.032982     -923.032981     -923.104658  0.000057 -7.223107  0.010793
+   scf:   64     -923.032981     -923.032981     -923.104658  0.000025 -7.222946  0.010112
+   scf:   65     -923.032981     -923.032981     -923.104658  0.000051 -7.222554  0.008493
+   scf:   66     -923.032981     -923.032981     -923.104658  0.000027 -7.222288  0.007424
+   scf:   67     -923.032980     -923.032981     -923.104657  0.000050 -7.221742  0.006913
+   scf:   68     -923.032980     -923.032980     -923.104657  0.000025 -7.221413  0.007043
+   scf:   69     -923.032980     -923.032980     -923.104657  0.000046 -7.220821  0.007029
+   scf:   70     -923.032980     -923.032980     -923.104657  0.000029 -7.220508  0.006793
+   scf:   71     -923.032980     -923.032980     -923.104657  0.000052 -7.219993  0.006202
+   scf:   72     -923.032981     -923.032980     -923.104657  0.000028 -7.219759  0.005736
+   scf:   73     -923.032981     -923.032981     -923.104658  0.000049 -7.219394  0.004817
+   scf:   74     -923.032982     -923.032981     -923.104658  0.000023 -7.219259  0.004470
+   scf:   75     -923.032982     -923.032982     -923.104659  0.000042 -7.219055  0.005307
+   scf:   76     -923.032982     -923.032982     -923.104659  0.000020 -7.219006  0.005554
+   scf:   77     -923.032983     -923.032983     -923.104660  0.000039 -7.218952  0.005909
+   scf:   78     -923.032983     -923.032983     -923.104660  0.000017 -7.218970  0.005941
+   scf:   79     -923.032984     -923.032983     -923.104660  0.000034 -7.219053  0.005881
+   scf:   80     -923.032984     -923.032983     -923.104660  0.000014 -7.219135  0.005729
+   scf:   81     -923.032984     -923.032984     -923.104661  0.000029 -7.219350  0.005284
+   scf:   82     -923.032984     -923.032984     -923.104661  0.000012 -7.219498  0.004946
+   scf:   83     -923.032984     -923.032984     -923.104661  0.000023 -7.219837  0.004146
+   scf:   84     -923.032984     -923.032984     -923.104661  0.000012 -7.220047  0.003630
+   scf:   85     -923.032983     -923.032984     -923.104660  0.000022 -7.220470  0.002946
+   scf:   86     -923.032983     -923.032983     -923.104660  0.000011 -7.220713  0.003080
+   scf:   87     -923.032983     -923.032983     -923.104660  0.000018 -7.221143  0.003202
+   scf:   88     -923.032983     -923.032983     -923.104660  0.000011 -7.221365  0.003158
+   scf:   89     -923.032983     -923.032983     -923.104660  0.000020 -7.221721  0.002986
+   scf:   90     -923.032983     -923.032983     -923.104660  0.000011 -7.221879  0.002812
+   scf:   91     -923.032984     -923.032983     -923.104660  0.000020 -7.222120  0.002452
+   scf:   92     -923.032984     -923.032984     -923.104661  0.000010 -7.222206  0.002224
+   scf:   93     -923.032984     -923.032984     -923.104661  0.000018 -7.222332  0.002516
+   scf:   94     -923.032984     -923.032984     -923.104661  0.000009 -7.222360  0.002638
+   scf:   95     -923.032984     -923.032984     -923.104661  0.000018 -7.222388  0.002813
+   scf:   96     -923.032984     -923.032984     -923.104661  0.000008 -7.222373  0.002830
+   scf:   97     -923.032984     -923.032984     -923.104661  0.000016 -7.222317  0.002808
+   scf:   98     -923.032984     -923.032984     -923.104661  0.000007 -7.222266  0.002740
+   scf:   99     -923.032984     -923.032984     -923.104661  0.000014 -7.222132  0.002539
+   scf:  100     -923.032984     -923.032984     -923.104661  0.000006 -7.222044  0.002388
+   scf:  101     -923.032984     -923.032984     -923.104661  0.000012 -7.221839  0.002027
+   scf:  102     -923.032984     -923.032984     -923.104661  0.000005 -7.221715  0.001797
+   scf:  103     -923.032984     -923.032984     -923.104661  0.000009 -7.221461  0.001317
+   scf:  104     -923.032984     -923.032984     -923.104661  0.000005 -7.221316  0.001318
+   scf:  105     -923.032984     -923.032984     -923.104661  0.000008 -7.221057  0.001432
+   scf:  106     -923.032984     -923.032984     -923.104661  0.000004 -7.220923  0.001441
+   scf:  107     -923.032984     -923.032984     -923.104661  0.000007 -7.220706  0.001408
+   scf:  108     -923.032984     -923.032984     -923.104661  0.000004 -7.220609  0.001348
+   scf:  109     -923.032984     -923.032984     -923.104661  0.000008 -7.220461  0.001211
+   scf:  110     -923.032984     -923.032984     -923.104661  0.000004 -7.220407  0.001115
+   scf:  111     -923.032984     -923.032984     -923.104661  0.000008 -7.220328  0.001131
+   scf:  112     -923.032984     -923.032984     -923.104661  0.000004 -7.220308  0.001194
+   scf:  113     -923.032984     -923.032984     -923.104661  0.000008 -7.220286  0.001286
+   scf:  114     -923.032984     -923.032984     -923.104661  0.000004 -7.220291  0.001300
+   scf:  115     -923.032984     -923.032984     -923.104661  0.000008 -7.220316  0.001301
+   scf:  116     -923.032984     -923.032984     -923.104661  0.000003 -7.220341  0.001275
+   scf:  117     -923.032984     -923.032984     -923.104661  0.000007 -7.220407  0.001196
+   scf:  118     -923.032984     -923.032984     -923.104661  0.000003 -7.220451  0.001134
+   scf:  119     -923.032984     -923.032984     -923.104661  0.000006 -7.220555  0.000979
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000057377
+max |H_out - H_in|      (eV) :     0.0009788296
+SCF cycle converged after 119 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      22
+
+siesta: E_KS(eV) =             -923.0330
+
+siesta: E_KS - E_eggbox =      -923.0330
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot    0.000821    0.000644    0.000885
+----------------------------------------
+   Max    4.245541
+   Res    1.761091    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    4.245541    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -4.21       -0.05       -0.03       -0.01        0.05        0.08
+(Free)E + p*V (eV/cell)     -915.9642
+Target enthalpy (eV/cell)     -923.1047
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.000575    0.000005   -0.000007
+         0.000005    0.000001    0.000000
+        -0.000007    0.000000    0.000001
+
+siesta: Pressure (static):          0.30594506  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.002627    0.000050    0.000034
+         0.000050   -0.000032   -0.000007
+         0.000034   -0.000007   -0.000019
+
+siesta: Pressure (total):          1.43003829  kBar
+
+siesta: Temp_ion =   21711.398 K
+
+                     ====================================
+                        Begin MD step =      2
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 2
+  <sparsity:sparsity for geom step 2
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:     2
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 2
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         14.05926047
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      22
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -923.051454     -922.875229     -922.946906  0.028698 -7.816797  0.791882
+   scf:    2     -922.848396     -922.868272     -922.939945  0.021321 -7.134530  0.419986
+   scf:    3     -922.878522     -922.873854     -922.945529  0.006235 -7.278223  0.302849
+   scf:    4     -922.875731     -922.874818     -922.946494  0.001700 -7.284445  0.283060
+   scf:    5     -922.879287     -922.877676     -922.949352  0.007785 -7.311023  0.181350
+   scf:    6     -922.877803     -922.877741     -922.949418  0.000509 -7.308797  0.172388
+   scf:    7     -922.877304     -922.877821     -922.949497  0.006386 -7.275167  0.132141
+   scf:    8     -922.877788     -922.877805     -922.949481  0.000467 -7.270534  0.130675
+   scf:    9     -922.877178     -922.877537     -922.949213  0.004805 -7.213701  0.104030
+   scf:   10     -922.877626     -922.877582     -922.949258  0.000220 -7.205465  0.092110
+   scf:   11     -922.877967     -922.877791     -922.949468  0.001478 -7.170463  0.061643
+   scf:   12     -922.877883     -922.877838     -922.949515  0.000512 -7.168472  0.057658
+   scf:   13     -922.878050     -922.877972     -922.949648  0.002123 -7.160437  0.038558
+   scf:   14     -922.877981     -922.877976     -922.949653  0.000147 -7.160856  0.036551
+   scf:   15     -922.877982     -922.877993     -922.949670  0.001556 -7.166315  0.026223
+   scf:   16     -922.877993     -922.877993     -922.949670  0.000118 -7.167120  0.026268
+   scf:   17     -922.877962     -922.877982     -922.949659  0.001366 -7.178390  0.025004
+   scf:   18     -922.877984     -922.877983     -922.949660  0.000050 -7.180230  0.023008
+   scf:   19     -922.877991     -922.877988     -922.949664  0.000381 -7.188695  0.012500
+   scf:   20     -922.877992     -922.877990     -922.949667  0.000147 -7.189459  0.010378
+   scf:   21     -922.878000     -922.877996     -922.949673  0.000552 -7.192379  0.008495
+   scf:   22     -922.877997     -922.877997     -922.949674  0.000040 -7.192405  0.008129
+   scf:   23     -922.878001     -922.878000     -922.949677  0.000305 -7.192536  0.005769
+   scf:   24     -922.878000     -922.878000     -922.949677  0.000012 -7.192462  0.005619
+   scf:   25     -922.878002     -922.878001     -922.949678  0.000124 -7.191594  0.006667
+   scf:   26     -922.878002     -922.878001     -922.949678  0.000016 -7.191409  0.006534
+   scf:   27     -922.878002     -922.878002     -922.949679  0.000089 -7.190308  0.005497
+   scf:   28     -922.878002     -922.878002     -922.949679  0.000014 -7.190122  0.005118
+   scf:   29     -922.878001     -922.878002     -922.949679  0.000074 -7.189085  0.003012
+   scf:   30     -922.878002     -922.878002     -922.949679  0.000008 -7.188905  0.002665
+   scf:   31     -922.878001     -922.878001     -922.949678  0.000040 -7.187764  0.002936
+   scf:   32     -922.878001     -922.878001     -922.949678  0.000005 -7.187541  0.002908
+   scf:   33     -922.878002     -922.878002     -922.949679  0.000016 -7.186529  0.002669
+   scf:   34     -922.878002     -922.878002     -922.949679  0.000005 -7.186373  0.002524
+   scf:   35     -922.878002     -922.878002     -922.949679  0.000022 -7.185832  0.001926
+   scf:   36     -922.878002     -922.878002     -922.949679  0.000005 -7.185798  0.001810
+   scf:   37     -922.878002     -922.878002     -922.949679  0.000023 -7.185662  0.001658
+   scf:   38     -922.878002     -922.878002     -922.949679  0.000003 -7.185678  0.001608
+   scf:   39     -922.878002     -922.878002     -922.949679  0.000024 -7.185821  0.001792
+   scf:   40     -922.878002     -922.878002     -922.949679  0.000004 -7.185871  0.001790
+   scf:   41     -922.878002     -922.878002     -922.949679  0.000021 -7.186202  0.001702
+   scf:   42     -922.878002     -922.878002     -922.949679  0.000003 -7.186285  0.001616
+   scf:   43     -922.878002     -922.878002     -922.949679  0.000014 -7.186690  0.001169
+   scf:   44     -922.878002     -922.878002     -922.949679  0.000002 -7.186785  0.001039
+   scf:   45     -922.878002     -922.878002     -922.949679  0.000009 -7.187186  0.001041
+   scf:   46     -922.878002     -922.878002     -922.949679  0.000001 -7.187272  0.001048
+   scf:   47     -922.878002     -922.878002     -922.949679  0.000004 -7.187602  0.001039
+   scf:   48     -922.878002     -922.878002     -922.949679  0.000002 -7.187659  0.001000
+   scf:   49     -922.878002     -922.878002     -922.949679  0.000007 -7.187863  0.000830
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000070346
+max |H_out - H_in|      (eV) :     0.0008299841
+SCF cycle converged after 49 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      22
+
+siesta: E_KS(eV) =             -922.8780
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.005832   -0.000099   -0.000151
+----------------------------------------
+   Max    4.762638
+   Res    2.314906    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    4.762638    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -4.95       -0.05       -0.03       -0.01        0.07        0.07
+(Free)E + p*V (eV/cell)     -914.5683
+Target enthalpy (eV/cell)     -922.9497
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.001040   -0.000000   -0.000000
+        -0.000000    0.000001   -0.000000
+        -0.000000   -0.000000    0.000001
+
+siesta: Pressure (static):          0.55445951  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.003092    0.000045    0.000041
+         0.000045   -0.000032   -0.000007
+         0.000041   -0.000007   -0.000019
+
+siesta: Pressure (total):          1.67855275  kBar
+
+siesta: Temp_ion =   21303.330 K
+
+                     ====================================
+                        Begin MD step =      3
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 3
+  <sparsity:sparsity for geom step 3
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:     3
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 3
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         14.02348507
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      22
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -922.643995     -922.548606     -922.620282  0.015585 -7.431213  0.314011
+   scf:    2     -922.542572     -922.547005     -922.618658  0.021632 -7.165320  0.191220
+   scf:    3     -922.549483     -922.548387     -922.620056  0.008255 -7.231858  0.132470
+   scf:    4     -922.548753     -922.548577     -922.620250  0.002364 -7.233456  0.122075
+   scf:    5     -922.549213     -922.549086     -922.620761  0.011553 -7.241073  0.072122
+   scf:    6     -922.549121     -922.549104     -922.620780  0.001028 -7.240118  0.067831
+   scf:    7     -922.548784     -922.549054     -922.620725  0.011037 -7.226946  0.059055
+   scf:    8     -922.549068     -922.549062     -922.620734  0.000752 -7.224419  0.058244
+   scf:    9     -922.549021     -922.549068     -922.620744  0.005627 -7.205826  0.049290
+   scf:   10     -922.549074     -922.549072     -922.620749  0.001089 -7.201540  0.044528
+   scf:   11     -922.549070     -922.549078     -922.620754  0.003093 -7.185844  0.029435
+   scf:   12     -922.549109     -922.549094     -922.620770  0.000502 -7.183286  0.028372
+   scf:   13     -922.549157     -922.549130     -922.620807  0.001732 -7.177038  0.023736
+   scf:   14     -922.549140     -922.549135     -922.620812  0.000443 -7.176851  0.021796
+   scf:   15     -922.549148     -922.549146     -922.620822  0.001718 -7.176299  0.014455
+   scf:   16     -922.549147     -922.549146     -922.620823  0.000109 -7.176512  0.013636
+   scf:   17     -922.549144     -922.549147     -922.620823  0.000945 -7.178744  0.013522
+   scf:   18     -922.549146     -922.549146     -922.620823  0.000051 -7.179315  0.013585
+   scf:   19     -922.549140     -922.549144     -922.620821  0.000222 -7.183691  0.013117
+   scf:   20     -922.549144     -922.549144     -922.620821  0.000082 -7.184936  0.012070
+   scf:   21     -922.549144     -922.549144     -922.620821  0.000296 -7.188985  0.007886
+   scf:   22     -922.549145     -922.549145     -922.620822  0.000081 -7.189803  0.006347
+   scf:   23     -922.549147     -922.549146     -922.620823  0.000176 -7.191734  0.005022
+   scf:   24     -922.549147     -922.549146     -922.620823  0.000037 -7.191900  0.004668
+   scf:   25     -922.549148     -922.549147     -922.620824  0.000137 -7.192419  0.003783
+   scf:   26     -922.549148     -922.549147     -922.620824  0.000016 -7.192401  0.003588
+   scf:   27     -922.549148     -922.549148     -922.620825  0.000096 -7.192221  0.003386
+   scf:   28     -922.549148     -922.549148     -922.620825  0.000008 -7.192138  0.003505
+   scf:   29     -922.549148     -922.549148     -922.620825  0.000053 -7.191550  0.004056
+   scf:   30     -922.549148     -922.549148     -922.620825  0.000011 -7.191378  0.003955
+   scf:   31     -922.549148     -922.549148     -922.620825  0.000043 -7.190680  0.003377
+   scf:   32     -922.549148     -922.549148     -922.620825  0.000008 -7.190506  0.003096
+   scf:   33     -922.549148     -922.549148     -922.620825  0.000031 -7.189886  0.002046
+   scf:   34     -922.549148     -922.549148     -922.620825  0.000008 -7.189739  0.001763
+   scf:   35     -922.549148     -922.549148     -922.620825  0.000029 -7.189153  0.001924
+   scf:   36     -922.549148     -922.549148     -922.620825  0.000004 -7.189002  0.001933
+   scf:   37     -922.549148     -922.549148     -922.620825  0.000011 -7.188459  0.001888
+   scf:   38     -922.549148     -922.549148     -922.620825  0.000004 -7.188330  0.001805
+   scf:   39     -922.549148     -922.549148     -922.620825  0.000012 -7.187969  0.001504
+   scf:   40     -922.549148     -922.549148     -922.620825  0.000004 -7.187913  0.001390
+   scf:   41     -922.549148     -922.549148     -922.620825  0.000013 -7.187769  0.001126
+   scf:   42     -922.549148     -922.549148     -922.620825  0.000003 -7.187767  0.001100
+   scf:   43     -922.549148     -922.549148     -922.620825  0.000013 -7.187780  0.001060
+   scf:   44     -922.549148     -922.549148     -922.620825  0.000003 -7.187804  0.001096
+   scf:   45     -922.549148     -922.549148     -922.620825  0.000013 -7.187945  0.001226
+   scf:   46     -922.549148     -922.549148     -922.620825  0.000003 -7.187997  0.001210
+   scf:   47     -922.549148     -922.549148     -922.620825  0.000011 -7.188231  0.001100
+   scf:   48     -922.549148     -922.549148     -922.620825  0.000002 -7.188308  0.001027
+   scf:   49     -922.549148     -922.549148     -922.620825  0.000007 -7.188578  0.000747
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000072712
+max |H_out - H_in|      (eV) :     0.0007469557
+SCF cycle converged after 49 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      22
+
+siesta: E_KS(eV) =             -922.5491
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot    0.003628   -0.000554   -0.000756
+----------------------------------------
+   Max    6.422092
+   Res    3.288736    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    6.422092    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -5.33       -0.05       -0.04       -0.02       -0.01       -0.01
+(Free)E + p*V (eV/cell)     -913.5908
+Target enthalpy (eV/cell)     -922.6208
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.001318   -0.000038   -0.000042
+        -0.000038   -0.000001   -0.000002
+        -0.000042   -0.000002   -0.000003
+
+siesta: Pressure (static):          0.70548995  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.003330   -0.000007   -0.000007
+        -0.000007   -0.000034   -0.000010
+        -0.000007   -0.000010   -0.000023
+
+siesta: Pressure (total):          1.80845573  kBar
+
+siesta: Temp_ion =   20651.323 K
+
+                     ====================================
+                        Begin MD step =      4
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 4
+  <sparsity:sparsity for geom step 4
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:     4
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 4
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         13.98220786
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -922.882605     -922.867991     -922.939668  0.013806 -7.037477  0.255431
+   scf:    2     -922.857520     -922.864889     -922.936507  0.031605 -7.240846  0.215686
+   scf:    3     -922.869386     -922.867541     -922.939206  0.015232 -7.166442  0.155355
+   scf:    4     -922.867916     -922.867736     -922.939407  0.002856 -7.166799  0.143010
+   scf:    5     -922.867915     -922.868192     -922.939859  0.018405 -7.170652  0.069647
+   scf:    6     -922.868273     -922.868235     -922.939905  0.001862 -7.171977  0.063937
+   scf:    7     -922.867768     -922.868181     -922.939850  0.015535 -7.185820  0.072043
+   scf:    8     -922.868132     -922.868157     -922.939825  0.000714 -7.189806  0.071262
+   scf:    9     -922.868021     -922.868093     -922.939760  0.000947 -7.212452  0.059712
+   scf:   10     -922.868197     -922.868148     -922.939820  0.002156 -7.218518  0.050489
+   scf:   11     -922.868294     -922.868245     -922.939921  0.005737 -7.233094  0.034254
+   scf:   12     -922.868281     -922.868264     -922.939941  0.001214 -7.235646  0.033034
+   scf:   13     -922.868311     -922.868294     -922.939971  0.002324 -7.241385  0.028790
+   scf:   14     -922.868307     -922.868301     -922.939978  0.000378 -7.241687  0.026433
+   scf:   15     -922.868322     -922.868315     -922.939992  0.001401 -7.242397  0.018460
+   scf:   16     -922.868316     -922.868315     -922.939992  0.000187 -7.242151  0.017303
+   scf:   17     -922.868308     -922.868314     -922.939991  0.001208 -7.239963  0.016636
+   scf:   18     -922.868313     -922.868313     -922.939990  0.000069 -7.239284  0.016722
+   scf:   19     -922.868305     -922.868310     -922.939987  0.000520 -7.234836  0.016120
+   scf:   20     -922.868309     -922.868310     -922.939986  0.000188 -7.233313  0.014784
+   scf:   21     -922.868310     -922.868310     -922.939987  0.000461 -7.228655  0.009719
+   scf:   22     -922.868312     -922.868311     -922.939988  0.000057 -7.227436  0.008630
+   scf:   23     -922.868316     -922.868314     -922.939991  0.000134 -7.225022  0.008608
+   scf:   24     -922.868316     -922.868315     -922.939992  0.000097 -7.224731  0.008022
+   scf:   25     -922.868317     -922.868316     -922.939993  0.000254 -7.224089  0.006243
+   scf:   26     -922.868316     -922.868316     -922.939993  0.000026 -7.224123  0.005829
+   scf:   27     -922.868317     -922.868317     -922.939994  0.000120 -7.224380  0.004106
+   scf:   28     -922.868317     -922.868317     -922.939994  0.000015 -7.224488  0.004160
+   scf:   29     -922.868316     -922.868316     -922.939993  0.000114 -7.225432  0.004680
+   scf:   30     -922.868316     -922.868316     -922.939993  0.000017 -7.225751  0.004545
+   scf:   31     -922.868316     -922.868316     -922.939993  0.000047 -7.227139  0.003650
+   scf:   32     -922.868316     -922.868316     -922.939993  0.000012 -7.227582  0.003079
+   scf:   33     -922.868316     -922.868316     -922.939993  0.000041 -7.228579  0.002471
+   scf:   34     -922.868316     -922.868316     -922.939993  0.000018 -7.228769  0.002375
+   scf:   35     -922.868317     -922.868317     -922.939994  0.000041 -7.229138  0.002043
+   scf:   36     -922.868317     -922.868317     -922.939994  0.000006 -7.229153  0.001896
+   scf:   37     -922.868317     -922.868317     -922.939994  0.000021 -7.229182  0.001335
+   scf:   38     -922.868317     -922.868317     -922.939994  0.000003 -7.229162  0.001252
+   scf:   39     -922.868317     -922.868317     -922.939994  0.000024 -7.228987  0.001248
+   scf:   40     -922.868317     -922.868317     -922.939994  0.000002 -7.228933  0.001256
+   scf:   41     -922.868317     -922.868317     -922.939994  0.000013 -7.228582  0.001225
+   scf:   42     -922.868317     -922.868317     -922.939994  0.000003 -7.228460  0.001129
+   scf:   43     -922.868317     -922.868317     -922.939994  0.000007 -7.228102  0.000768
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000072177
+max |H_out - H_in|      (eV) :     0.0007683252
+SCF cycle converged after 43 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -922.8683
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.000434   -0.000242    0.000368
+----------------------------------------
+   Max    4.429253
+   Res    2.297079    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    4.429253    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -4.73       -0.06       -0.05       -0.02       -0.07       -0.08
+(Free)E + p*V (eV/cell)     -914.8769
+Target enthalpy (eV/cell)     -922.9400
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.001012   -0.000050   -0.000047
+        -0.000050   -0.000003   -0.000005
+        -0.000047   -0.000005   -0.000007
+
+siesta: Pressure (static):          0.54560311  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.002955   -0.000049   -0.000042
+        -0.000049   -0.000038   -0.000015
+        -0.000042   -0.000015   -0.000031
+
+siesta: Pressure (total):          1.61481166  kBar
+
+siesta: Temp_ion =   21287.368 K
+
+                     ====================================
+                        Begin MD step =      5
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 5
+  <sparsity:sparsity for geom step 5
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:     5
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 5
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         13.95147095
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -923.011667     -923.074596     -923.146272  0.030218 -6.797917  0.695966
+   scf:    2     -923.000543     -923.052903     -923.124478  0.053572 -7.344547  0.602661
+   scf:    3     -923.085574     -923.072202     -923.143861  0.025718 -7.133938  0.421495
+   scf:    4     -923.074357     -923.073311     -923.144978  0.004011 -7.136012  0.392721
+   scf:    5     -923.076816     -923.077043     -923.148698  0.028958 -7.156072  0.165365
+   scf:    6     -923.077210     -923.077133     -923.148796  0.002862 -7.159598  0.163059
+   scf:    7     -923.071114     -923.075476     -923.147036  0.042015 -7.225701  0.181383
+   scf:    8     -923.075790     -923.075637     -923.147213  0.002267 -7.238817  0.168716
+   scf:    9     -923.077080     -923.076512     -923.148164  0.014336 -7.297641  0.098212
+   scf:   10     -923.077013     -923.076782     -923.148450  0.005139 -7.305408  0.083608
+   scf:   11     -923.077214     -923.077161     -923.148835  0.014307 -7.328403  0.073252
+   scf:   12     -923.077254     -923.077209     -923.148884  0.000534 -7.329601  0.067728
+   scf:   13     -923.077404     -923.077332     -923.149009  0.002797 -7.333530  0.044233
+   scf:   14     -923.077345     -923.077339     -923.149015  0.000637 -7.332995  0.041795
+   scf:   15     -923.077264     -923.077329     -923.149005  0.005351 -7.327063  0.036149
+   scf:   16     -923.077329     -923.077329     -923.149005  0.000302 -7.325653  0.036020
+   scf:   17     -923.077299     -923.077320     -923.148997  0.002425 -7.315049  0.032854
+   scf:   18     -923.077321     -923.077321     -923.148998  0.000624 -7.312156  0.029861
+   scf:   19     -923.077322     -923.077324     -923.149000  0.001713 -7.302265  0.018874
+   scf:   20     -923.077336     -923.077330     -923.149007  0.000169 -7.300285  0.018663
+   scf:   21     -923.077355     -923.077344     -923.149021  0.000691 -7.295884  0.016692
+   scf:   22     -923.077349     -923.077347     -923.149024  0.000286 -7.295608  0.015447
+   scf:   23     -923.077354     -923.077352     -923.149029  0.000906 -7.294861  0.010895
+   scf:   24     -923.077352     -923.077352     -923.149029  0.000028 -7.294980  0.010218
+   scf:   25     -923.077352     -923.077352     -923.149029  0.000237 -7.296068  0.008643
+   scf:   26     -923.077352     -923.077352     -923.149029  0.000038 -7.296362  0.008694
+   scf:   27     -923.077349     -923.077351     -923.149028  0.000251 -7.298831  0.008488
+   scf:   28     -923.077351     -923.077351     -923.149028  0.000010 -7.299567  0.007814
+   scf:   29     -923.077351     -923.077351     -923.149028  0.000039 -7.302120  0.004943
+   scf:   30     -923.077352     -923.077351     -923.149028  0.000047 -7.302681  0.004606
+   scf:   31     -923.077353     -923.077352     -923.149029  0.000117 -7.303907  0.004456
+   scf:   32     -923.077353     -923.077352     -923.149029  0.000021 -7.304010  0.004130
+   scf:   33     -923.077353     -923.077353     -923.149030  0.000061 -7.304274  0.003011
+   scf:   34     -923.077353     -923.077353     -923.149030  0.000009 -7.304246  0.002818
+   scf:   35     -923.077353     -923.077353     -923.149030  0.000062 -7.304019  0.002204
+   scf:   36     -923.077353     -923.077353     -923.149030  0.000004 -7.303954  0.002203
+   scf:   37     -923.077353     -923.077353     -923.149030  0.000033 -7.303369  0.002223
+   scf:   38     -923.077353     -923.077353     -923.149030  0.000006 -7.303195  0.002083
+   scf:   39     -923.077353     -923.077353     -923.149030  0.000015 -7.302533  0.001404
+   scf:   40     -923.077353     -923.077353     -923.149030  0.000005 -7.302377  0.001164
+   scf:   41     -923.077353     -923.077353     -923.149030  0.000013 -7.302033  0.001184
+   scf:   42     -923.077353     -923.077353     -923.149030  0.000005 -7.301998  0.001099
+   scf:   43     -923.077353     -923.077353     -923.149030  0.000015 -7.301914  0.000822
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000151363
+max |H_out - H_in|      (eV) :     0.0008216405
+SCF cycle converged after 43 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -923.0774
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot    0.000730    0.000101    0.000058
+----------------------------------------
+   Max    3.638285
+   Res    1.500992    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    3.638285    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -4.01       -0.06       -0.05       -0.02       -0.03       -0.08
+(Free)E + p*V (eV/cell)     -916.2932
+Target enthalpy (eV/cell)     -923.1490
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.000512   -0.000013    0.000017
+        -0.000013    0.000001    0.000002
+         0.000017    0.000002    0.000004
+
+siesta: Pressure (static):          0.27088516  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.002505   -0.000048   -0.000018
+        -0.000048   -0.000038   -0.000013
+        -0.000018   -0.000013   -0.000029
+
+siesta: Pressure (total):          1.37302454  kBar
+
+siesta: Temp_ion =   21816.399 K
+
+                     ====================================
+                        Begin MD step =      6
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 6
+  <sparsity:sparsity for geom step 6
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:     6
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 6
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         13.94321496
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -922.823222     -922.922348     -922.994023  0.029610 -6.824527  0.831555
+   scf:    2     -922.779062     -922.879910     -922.951415  0.066269 -7.460316  0.823939
+   scf:    3     -922.944752     -922.919422     -922.991075  0.034674 -7.180136  0.539410
+   scf:    4     -922.922406     -922.920954     -922.992618  0.004088 -7.185515  0.502935
+   scf:    5     -922.924512     -922.926302     -922.997935  0.034824 -7.241704  0.217077
+   scf:    6     -922.926607     -922.926466     -922.998115  0.003419 -7.246762  0.212335
+   scf:    7     -922.916557     -922.923807     -922.995280  0.048725 -7.337894  0.197243
+   scf:    8     -922.924594     -922.924208     -922.995712  0.002839 -7.354172  0.176139
+   scf:    9     -922.927225     -922.925978     -922.997613  0.016659 -7.417039  0.104857
+   scf:   10     -922.926696     -922.926365     -922.998022  0.005349 -7.421989  0.095377
+   scf:   11     -922.926855     -922.926875     -922.998549  0.016224 -7.437387  0.069131
+   scf:   12     -922.926938     -922.926908     -922.998582  0.000616 -7.437408  0.063743
+   scf:   13     -922.927025     -922.926997     -922.998673  0.003481 -7.436830  0.036062
+   scf:   14     -922.926999     -922.926998     -922.998675  0.000361 -7.436139  0.033863
+   scf:   15     -922.926892     -922.926965     -922.998641  0.003869 -7.426477  0.039017
+   scf:   16     -922.926964     -922.926965     -922.998641  0.000247 -7.424211  0.037571
+   scf:   17     -922.926958     -922.926964     -922.998641  0.001615 -7.411798  0.026812
+   scf:   18     -922.926977     -922.926971     -922.998648  0.000551 -7.409192  0.022090
+   scf:   19     -922.926998     -922.926987     -922.998664  0.001396 -7.402053  0.019172
+   scf:   20     -922.926996     -922.926992     -922.998668  0.000112 -7.401341  0.017852
+   scf:   21     -922.927007     -922.927001     -922.998678  0.000451 -7.399419  0.013191
+   scf:   22     -922.927002     -922.927002     -922.998678  0.000112 -7.399494  0.012291
+   scf:   23     -922.927002     -922.927003     -922.998680  0.000659 -7.400139  0.008402
+   scf:   24     -922.927003     -922.927003     -922.998680  0.000039 -7.400342  0.008422
+   scf:   25     -922.927000     -922.927002     -922.998679  0.000358 -7.402400  0.008719
+   scf:   26     -922.927002     -922.927002     -922.998679  0.000047 -7.402945  0.008176
+   scf:   27     -922.927002     -922.927002     -922.998679  0.000129 -7.405270  0.005322
+   scf:   28     -922.927003     -922.927002     -922.998679  0.000040 -7.405752  0.004298
+   scf:   29     -922.927004     -922.927003     -922.998680  0.000132 -7.406939  0.004014
+   scf:   30     -922.927003     -922.927003     -922.998680  0.000036 -7.407043  0.003690
+   scf:   31     -922.927004     -922.927004     -922.998680  0.000112 -7.407343  0.002508
+   scf:   32     -922.927004     -922.927004     -922.998681  0.000008 -7.407332  0.002305
+   scf:   33     -922.927004     -922.927004     -922.998681  0.000056 -7.407230  0.002068
+   scf:   34     -922.927004     -922.927004     -922.998681  0.000007 -7.407188  0.002061
+   scf:   35     -922.927004     -922.927004     -922.998681  0.000036 -7.406889  0.002014
+   scf:   36     -922.927004     -922.927004     -922.998681  0.000008 -7.406803  0.001850
+   scf:   37     -922.927004     -922.927004     -922.998681  0.000025 -7.406513  0.001188
+   scf:   38     -922.927004     -922.927004     -922.998681  0.000007 -7.406456  0.000962
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000070538
+max |H_out - H_in|      (eV) :     0.0009622190
+SCF cycle converged after 38 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -922.9270
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.000326    0.000054   -0.000017
+----------------------------------------
+   Max    2.592550
+   Res    1.451311    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    2.592550    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -3.47       -0.05       -0.02       -0.01        0.05       -0.04
+(Free)E + p*V (eV/cell)     -917.0962
+Target enthalpy (eV/cell)     -922.9987
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.000128    0.000030    0.000081
+         0.000030    0.000008    0.000014
+         0.000081    0.000014    0.000021
+
+siesta: Pressure (static):          0.05257198  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.002167   -0.000023    0.000032
+        -0.000023   -0.000032   -0.000004
+         0.000032   -0.000004   -0.000015
+
+siesta: Pressure (total):          1.18210157  kBar
+
+siesta: Temp_ion =   21491.836 K
+
+                     ====================================
+                        Begin MD step =      7
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 7
+  <sparsity:sparsity for geom step 7
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:     7
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 7
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         13.96013341
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -922.733860     -922.731928     -922.803600  0.025355 -7.125688  0.622032
+   scf:    2     -922.588164     -922.688634     -922.759939  0.065637 -7.575824  0.779045
+   scf:    3     -922.753940     -922.731423     -922.803070  0.040422 -7.329396  0.432292
+   scf:    4     -922.732848     -922.732156     -922.803816  0.002859 -7.336571  0.406486
+   scf:    5     -922.729252     -922.733897     -922.805460  0.033203 -7.438382  0.169831
+   scf:    6     -922.734726     -922.734338     -922.805941  0.004626 -7.444374  0.162116
+   scf:    7     -922.730536     -922.734127     -922.805730  0.037326 -7.501522  0.115259
+   scf:    8     -922.734277     -922.734203     -922.805807  0.000280 -7.511592  0.099018
+   scf:    9     -922.735350     -922.734831     -922.806469  0.005017 -7.548229  0.062015
+   scf:   10     -922.735314     -922.735091     -922.806747  0.003778 -7.550242  0.055481
+   scf:   11     -922.735473     -922.735426     -922.807103  0.010498 -7.555369  0.037289
+   scf:   12     -922.735435     -922.735431     -922.807107  0.000247 -7.555052  0.034881
+   scf:   13     -922.735426     -922.735438     -922.807114  0.001574 -7.552121  0.023595
+   scf:   14     -922.735441     -922.735440     -922.807116  0.000283 -7.551454  0.023701
+   scf:   15     -922.735410     -922.735433     -922.807110  0.002262 -7.545114  0.022921
+   scf:   16     -922.735431     -922.735432     -922.807109  0.000164 -7.543392  0.021009
+   scf:   17     -922.735429     -922.735431     -922.807108  0.000362 -7.536664  0.012862
+   scf:   18     -922.735439     -922.735435     -922.807112  0.000311 -7.535357  0.011434
+   scf:   19     -922.735447     -922.735443     -922.807120  0.000802 -7.532427  0.010312
+   scf:   20     -922.735445     -922.735444     -922.807121  0.000134 -7.532224  0.009464
+   scf:   21     -922.735448     -922.735446     -922.807123  0.000398 -7.531647  0.006310
+   scf:   22     -922.735447     -922.735447     -922.807124  0.000039 -7.531702  0.005811
+   scf:   23     -922.735448     -922.735448     -922.807125  0.000251 -7.532157  0.005711
+   scf:   24     -922.735448     -922.735448     -922.807125  0.000045 -7.532313  0.005679
+   scf:   25     -922.735448     -922.735448     -922.807125  0.000281 -7.533342  0.005069
+   scf:   26     -922.735448     -922.735448     -922.807125  0.000068 -7.533640  0.004531
+   scf:   27     -922.735447     -922.735448     -922.807125  0.000197 -7.534574  0.003013
+   scf:   28     -922.735448     -922.735448     -922.807125  0.000029 -7.534763  0.002998
+   scf:   29     -922.735448     -922.735448     -922.807125  0.000071 -7.535224  0.002834
+   scf:   30     -922.735448     -922.735448     -922.807125  0.000009 -7.535278  0.002695
+   scf:   31     -922.735448     -922.735448     -922.807125  0.000044 -7.535461  0.002110
+   scf:   32     -922.735448     -922.735448     -922.807125  0.000020 -7.535480  0.001934
+   scf:   33     -922.735449     -922.735448     -922.807125  0.000106 -7.535561  0.001382
+   scf:   34     -922.735448     -922.735448     -922.807125  0.000035 -7.535571  0.001377
+   scf:   35     -922.735449     -922.735449     -922.807125  0.000122 -7.535600  0.001249
+   scf:   36     -922.735449     -922.735449     -922.807125  0.000032 -7.535600  0.001118
+   scf:   37     -922.735449     -922.735449     -922.807125  0.000072 -7.535594  0.000841
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000721024
+max |H_out - H_in|      (eV) :     0.0008411543
+SCF cycle converged after 37 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -922.7354
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.000794   -0.000170    0.000104
+----------------------------------------
+   Max    2.917131
+   Res    1.396138    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    2.917131    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -3.01       -0.04        0.01        0.02        0.14        0.02
+(Free)E + p*V (eV/cell)     -917.7544
+Target enthalpy (eV/cell)     -922.8071
+
+siesta: Stress tensor (static) (eV/Ang**3):
+         0.000136    0.000063    0.000121
+         0.000063    0.000015    0.000024
+         0.000121    0.000024    0.000037
+
+siesta: Pressure (static):         -0.10080957  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.001879    0.000014    0.000090
+         0.000014   -0.000023    0.000011
+         0.000090    0.000011    0.000008
+
+siesta: Pressure (total):          1.01191599  kBar
+
+siesta: Temp_ion =   21022.997 K
+
+                     ====================================
+                        Begin MD step =      8
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 8
+  <sparsity:sparsity for geom step 8
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:     8
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 8
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -922.825228     -922.664190     -922.735857  0.036848 -7.547733  0.230065
+   scf:    2     -922.582699     -922.639449     -922.710273  0.084636 -7.688880  0.461042
+   scf:    3     -922.672665     -922.665125     -922.736785  0.065862 -7.588454  0.147898
+   scf:    4     -922.665389     -922.665263     -922.736930  0.002492 -7.591463  0.142793
+   scf:    5     -922.660388     -922.664297     -922.735825  0.039946 -7.652362  0.045748
+   scf:    6     -922.665092     -922.664712     -922.736279  0.004424 -7.659137  0.040418
+   scf:    7     -922.666083     -922.665656     -922.737318  0.017203 -7.681168  0.025336
+   scf:    8     -922.665788     -922.665728     -922.737397  0.002703 -7.682194  0.024782
+   scf:    9     -922.665628     -922.665776     -922.737451  0.010642 -7.686800  0.021379
+   scf:   10     -922.665778     -922.665777     -922.737452  0.000384 -7.687647  0.019920
+   scf:   11     -922.665818     -922.665800     -922.737475  0.000587 -7.691095  0.016267
+   scf:   12     -922.665843     -922.665823     -922.737499  0.001226 -7.691642  0.015159
+   scf:   13     -922.665871     -922.665856     -922.737533  0.003138 -7.692797  0.012820
+   scf:   14     -922.665862     -922.665859     -922.737536  0.000720 -7.692913  0.012862
+   scf:   15     -922.665857     -922.665861     -922.737536  0.001646 -7.693095  0.012335
+   scf:   16     -922.665864     -922.665863     -922.737538  0.000080 -7.692971  0.011625
+   scf:   17     -922.665869     -922.665866     -922.737542  0.000525 -7.692535  0.009996
+   scf:   18     -922.665869     -922.665868     -922.737544  0.000384 -7.692259  0.009383
+   scf:   19     -922.665867     -922.665868     -922.737545  0.000966 -7.691363  0.009075
+   scf:   20     -922.665867     -922.665868     -922.737544  0.000242 -7.690862  0.009048
+   scf:   21     -922.665863     -922.665866     -922.737542  0.000472 -7.689160  0.008515
+   scf:   22     -922.665865     -922.665865     -922.737542  0.000045 -7.688219  0.007797
+   scf:   23     -922.665865     -922.665865     -922.737542  0.000279 -7.686273  0.006120
+   scf:   24     -922.665866     -922.665866     -922.737543  0.000233 -7.685384  0.006479
+   scf:   25     -922.665866     -922.665866     -922.737543  0.000385 -7.683851  0.006836
+   scf:   26     -922.665866     -922.665866     -922.737543  0.000110 -7.683217  0.006738
+   scf:   27     -922.665867     -922.665867     -922.737543  0.000108 -7.682126  0.006350
+   scf:   28     -922.665867     -922.665867     -922.737544  0.000033 -7.681737  0.006000
+   scf:   29     -922.665868     -922.665868     -922.737544  0.000102 -7.681083  0.005198
+   scf:   30     -922.665868     -922.665868     -922.737545  0.000060 -7.680903  0.004757
+   scf:   31     -922.665869     -922.665869     -922.737545  0.000106 -7.680623  0.003910
+   scf:   32     -922.665869     -922.665869     -922.737546  0.000019 -7.680598  0.004023
+   scf:   33     -922.665870     -922.665869     -922.737546  0.000036 -7.680624  0.004141
+   scf:   34     -922.665870     -922.665869     -922.737546  0.000015 -7.680711  0.004073
+   scf:   35     -922.665870     -922.665870     -922.737546  0.000038 -7.680987  0.003880
+   scf:   36     -922.665870     -922.665870     -922.737546  0.000017 -7.681173  0.003848
+   scf:   37     -922.665870     -922.665870     -922.737546  0.000033 -7.681673  0.003664
+   scf:   38     -922.665870     -922.665870     -922.737546  0.000014 -7.681965  0.003467
+   scf:   39     -922.665869     -922.665870     -922.737546  0.000027 -7.682636  0.002995
+   scf:   40     -922.665869     -922.665869     -922.737546  0.000013 -7.683002  0.002657
+   scf:   41     -922.665869     -922.665869     -922.737546  0.000026 -7.683722  0.002632
+   scf:   42     -922.665869     -922.665869     -922.737546  0.000013 -7.684082  0.002812
+   scf:   43     -922.665869     -922.665869     -922.737546  0.000023 -7.684719  0.003026
+   scf:   44     -922.665869     -922.665869     -922.737546  0.000010 -7.685005  0.003023
+   scf:   45     -922.665869     -922.665869     -922.737546  0.000015 -7.685479  0.002919
+   scf:   46     -922.665869     -922.665869     -922.737546  0.000007 -7.685660  0.002781
+   scf:   47     -922.665870     -922.665869     -922.737546  0.000013 -7.685949  0.002461
+   scf:   48     -922.665870     -922.665870     -922.737546  0.000007 -7.686035  0.002259
+   scf:   49     -922.665870     -922.665870     -922.737546  0.000016 -7.686159  0.001827
+   scf:   50     -922.665870     -922.665870     -922.737546  0.000008 -7.686172  0.001746
+   scf:   51     -922.665870     -922.665870     -922.737546  0.000016 -7.686163  0.001830
+   scf:   52     -922.665870     -922.665870     -922.737547  0.000007 -7.686125  0.001825
+   scf:   53     -922.665870     -922.665870     -922.737547  0.000016 -7.686006  0.001778
+   scf:   54     -922.665870     -922.665870     -922.737547  0.000007 -7.685922  0.001721
+   scf:   55     -922.665870     -922.665870     -922.737547  0.000015 -7.685704  0.001609
+   scf:   56     -922.665870     -922.665870     -922.737547  0.000006 -7.685575  0.001522
+   scf:   57     -922.665870     -922.665870     -922.737547  0.000012 -7.685279  0.001297
+   scf:   58     -922.665870     -922.665870     -922.737547  0.000005 -7.685115  0.001151
+   scf:   59     -922.665870     -922.665870     -922.737547  0.000009 -7.684788  0.001212
+   scf:   60     -922.665870     -922.665870     -922.737546  0.000004 -7.684620  0.001290
+   scf:   61     -922.665870     -922.665870     -922.737546  0.000005 -7.684326  0.001381
+   scf:   62     -922.665870     -922.665870     -922.737546  0.000002 -7.684193  0.001377
+   scf:   63     -922.665870     -922.665870     -922.737546  0.000005 -7.683976  0.001325
+   scf:   64     -922.665870     -922.665870     -922.737547  0.000003 -7.683893  0.001263
+   scf:   65     -922.665870     -922.665870     -922.737547  0.000006 -7.683764  0.001119
+   scf:   66     -922.665870     -922.665870     -922.737547  0.000003 -7.683727  0.001031
+   scf:   67     -922.665870     -922.665870     -922.737547  0.000007 -7.683672  0.000840
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000070205
+max |H_out - H_in|      (eV) :     0.0008399141
+SCF cycle converged after 67 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -922.6659
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.001121   -0.000129   -0.000134
+----------------------------------------
+   Max    3.044414
+   Res    1.333788    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    3.044414    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -2.68       -0.02        0.05        0.04        0.21        0.08
+(Free)E + p*V (eV/cell)     -918.3159
+Target enthalpy (eV/cell)     -922.7375
+
+siesta: Stress tensor (static) (eV/Ang**3):
+         0.000311    0.000087    0.000139
+         0.000087    0.000020    0.000031
+         0.000139    0.000031    0.000049
+
+siesta: Pressure (static):         -0.20292854  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.001674    0.000050    0.000134
+         0.000050   -0.000014    0.000025
+         0.000134    0.000025    0.000030
+
+siesta: Pressure (total):          0.88552319  kBar
+
+siesta: Temp_ion =   20846.734 K
+
+                     ====================================
+                        Begin MD step =      9
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 9
+  <sparsity:sparsity for geom step 9
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:     9
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 9
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         14.01861395
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -923.033569     -922.739980     -922.811638  0.048779 -7.987631  0.230378
+   scf:    2     -922.681981     -922.723338     -922.793467  0.111335 -7.784555  0.176184
+   scf:    3     -922.749181     -922.739415     -922.810816  0.057848 -7.864569  0.054202
+   scf:    4     -922.742240     -922.740936     -922.812464  0.011172 -7.864711  0.047856
+   scf:    5     -922.742862     -922.742887     -922.814563  0.033628 -7.864698  0.028012
+   scf:    6     -922.742890     -922.742888     -922.814564  0.000068 -7.864263  0.026534
+   scf:    7     -922.742870     -922.742888     -922.814563  0.000894 -7.856478  0.020398
+   scf:    8     -922.742890     -922.742889     -922.814564  0.000267 -7.855430  0.019346
+   scf:    9     -922.742884     -922.742890     -922.814566  0.001777 -7.847539  0.010626
+   scf:   10     -922.742893     -922.742892     -922.814568  0.000048 -7.846698  0.009423
+   scf:   11     -922.742901     -922.742897     -922.814573  0.000242 -7.843958  0.007946
+   scf:   12     -922.742898     -922.742898     -922.814574  0.000111 -7.843979  0.007287
+   scf:   13     -922.742899     -922.742899     -922.814575  0.000557 -7.844165  0.003439
+   scf:   14     -922.742899     -922.742899     -922.814575  0.000041 -7.844239  0.003222
+   scf:   15     -922.742898     -922.742899     -922.814575  0.000476 -7.845309  0.003438
+   scf:   16     -922.742899     -922.742899     -922.814575  0.000014 -7.845532  0.003208
+   scf:   17     -922.742899     -922.742899     -922.814575  0.000099 -7.846677  0.001810
+   scf:   18     -922.742899     -922.742899     -922.814575  0.000056 -7.846844  0.001565
+   scf:   19     -922.742900     -922.742899     -922.814576  0.000149 -7.847294  0.001413
+   scf:   20     -922.742899     -922.742899     -922.814576  0.000005 -7.847308  0.001290
+   scf:   21     -922.742899     -922.742899     -922.814576  0.000020 -7.847354  0.000746
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000195426
+max |H_out - H_in|      (eV) :     0.0007456037
+SCF cycle converged after 21 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -922.7429
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot    0.000604   -0.000459   -0.000157
+----------------------------------------
+   Max    2.898970
+   Res    1.291283    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    2.898970    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -2.55       -0.01        0.07        0.05        0.23        0.11
+(Free)E + p*V (eV/cell)     -918.6636
+Target enthalpy (eV/cell)     -922.8146
+
+siesta: Stress tensor (static) (eV/Ang**3):
+         0.000389    0.000100    0.000135
+         0.000100    0.000023    0.000033
+         0.000135    0.000033    0.000053
+
+siesta: Pressure (static):         -0.24799788  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.001594    0.000071    0.000146
+         0.000071   -0.000008    0.000034
+         0.000146    0.000034    0.000045
+
+siesta: Pressure (total):          0.83132798  kBar
+
+siesta: Temp_ion =   21032.615 K
+
+                     ====================================
+                        Begin MD step =     10
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 10
+  <sparsity:sparsity for geom step 10
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:    10
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 10
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         14.04304740
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -923.201423     -922.875563     -922.947157  0.059594 -8.373856  0.663090
+   scf:    2     -922.535231     -922.774407     -922.838821  0.250153 -7.847398  1.013974
+   scf:    3     -922.924899     -922.871869     -922.942632  0.145057 -8.110997  0.401207
+   scf:    4     -922.882672     -922.877655     -922.948834  0.020205 -8.110790  0.352940
+   scf:    5     -922.880282     -922.885304     -922.956886  0.081153 -8.107230  0.182722
+   scf:    6     -922.885864     -922.885595     -922.957201  0.003215 -8.104565  0.167115
+   scf:    7     -922.885228     -922.886176     -922.957848  0.026012 -8.079254  0.134881
+   scf:    8     -922.886096     -922.886138     -922.957808  0.001399 -8.073679  0.132363
+   scf:    9     -922.885523     -922.885879     -922.957536  0.005798 -8.032732  0.099764
+   scf:   10     -922.886221     -922.886057     -922.957721  0.002562 -8.024677  0.081042
+   scf:   11     -922.886651     -922.886423     -922.958098  0.007860 -8.004079  0.059452
+   scf:   12     -922.886526     -922.886478     -922.958153  0.001453 -8.002640  0.053901
+   scf:   13     -922.886593     -922.886563     -922.958236  0.003927 -7.998854  0.036112
+   scf:   14     -922.886574     -922.886569     -922.958242  0.000316 -7.999187  0.033355
+   scf:   15     -922.886571     -922.886580     -922.958255  0.002115 -8.001997  0.024997
+   scf:   16     -922.886581     -922.886581     -922.958255  0.000083 -8.002741  0.024854
+   scf:   17     -922.886569     -922.886577     -922.958251  0.000376 -8.008771  0.021482
+   scf:   18     -922.886581     -922.886579     -922.958254  0.000168 -8.010276  0.018613
+   scf:   19     -922.886589     -922.886585     -922.958259  0.000570 -8.014714  0.011122
+   scf:   20     -922.886589     -922.886587     -922.958261  0.000123 -8.015305  0.010343
+   scf:   21     -922.886594     -922.886591     -922.958265  0.000279 -8.016670  0.007740
+   scf:   22     -922.886592     -922.886592     -922.958266  0.000047 -8.016677  0.006995
+   scf:   23     -922.886593     -922.886593     -922.958267  0.000223 -8.016646  0.004304
+   scf:   24     -922.886593     -922.886593     -922.958267  0.000015 -8.016579  0.004367
+   scf:   25     -922.886593     -922.886593     -922.958267  0.000096 -8.015972  0.004824
+   scf:   26     -922.886593     -922.886593     -922.958267  0.000016 -8.015793  0.004479
+   scf:   27     -922.886594     -922.886593     -922.958268  0.000062 -8.015142  0.002868
+   scf:   28     -922.886594     -922.886594     -922.958268  0.000020 -8.015018  0.002259
+   scf:   29     -922.886594     -922.886594     -922.958268  0.000049 -8.014739  0.001492
+   scf:   30     -922.886594     -922.886594     -922.958268  0.000008 -8.014721  0.001330
+   scf:   31     -922.886594     -922.886594     -922.958268  0.000030 -8.014661  0.001135
+   scf:   32     -922.886594     -922.886594     -922.958268  0.000003 -8.014662  0.001097
+   scf:   33     -922.886594     -922.886594     -922.958268  0.000023 -8.014677  0.000888
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000227937
+max |H_out - H_in|      (eV) :     0.0008884706
+SCF cycle converged after 33 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -922.8866
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.001340    0.000402   -0.000146
+----------------------------------------
+   Max    2.293833
+   Res    1.161373    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    2.293833    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -2.70       -0.02        0.06        0.05        0.17        0.10
+(Free)E + p*V (eV/cell)     -918.5487
+Target enthalpy (eV/cell)     -922.9583
+
+siesta: Stress tensor (static) (eV/Ang**3):
+         0.000326    0.000093    0.000096
+         0.000093    0.000018    0.000025
+         0.000096    0.000025    0.000042
+
+siesta: Pressure (static):         -0.20583200  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.001684    0.000065    0.000108
+         0.000065   -0.000010    0.000030
+         0.000108    0.000030    0.000040
+
+siesta: Pressure (total):          0.88311769  kBar
+
+siesta: Temp_ion =   21356.633 K
+
+                     ====================================
+                        Begin MD step =     11
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 11
+  <sparsity:sparsity for geom step 11
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:    11
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 11
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         14.04871521
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -922.991260     -922.805538     -922.876852  0.072651 -8.611281  0.758106
+   scf:    2     -921.961447     -922.552328     -922.599386  0.411619 -7.938096  0.980555
+   scf:    3     -922.900380     -922.764057     -922.830722  0.194727 -8.241632  0.360766
+   scf:    4     -922.815003     -922.791640     -922.860709  0.046830 -8.250712  0.308433
+   scf:    5     -922.831852     -922.822959     -922.894591  0.107680 -8.266482  0.183167
+   scf:    6     -922.823070     -922.823015     -922.894647  0.000270 -8.263056  0.175015
+   scf:    7     -922.824157     -922.823808     -922.895469  0.009567 -8.191349  0.050271
+   scf:    8     -922.824153     -922.823993     -922.895661  0.003294 -8.189601  0.042716
+   scf:    9     -922.824072     -922.824245     -922.895899  0.013865 -8.181552  0.016679
+   scf:   10     -922.824259     -922.824252     -922.895907  0.000216 -8.180864  0.015698
+   scf:   11     -922.824299     -922.824280     -922.895939  0.001675 -8.177947  0.013213
+   scf:   12     -922.824292     -922.824287     -922.895947  0.000690 -8.177694  0.012693
+   scf:   13     -922.824272     -922.824290     -922.895957  0.003081 -8.176433  0.009600
+   scf:   14     -922.824286     -922.824288     -922.895957  0.000430 -8.176054  0.008198
+   scf:   15     -922.824277     -922.824284     -922.895954  0.000816 -8.174677  0.007547
+   scf:   16     -922.824295     -922.824290     -922.895959  0.000444 -8.174307  0.006424
+   scf:   17     -922.824305     -922.824299     -922.895966  0.000998 -8.173814  0.004137
+   scf:   18     -922.824303     -922.824301     -922.895968  0.000377 -8.173783  0.003347
+   scf:   19     -922.824305     -922.824304     -922.895969  0.000770 -8.173753  0.002874
+   scf:   20     -922.824304     -922.824304     -922.895969  0.000100 -8.173780  0.002796
+   scf:   21     -922.824305     -922.824305     -922.895969  0.000371 -8.173947  0.002406
+   scf:   22     -922.824305     -922.824305     -922.895969  0.000010 -8.174041  0.002315
+   scf:   23     -922.824305     -922.824305     -922.895969  0.000127 -8.174368  0.002223
+   scf:   24     -922.824305     -922.824305     -922.895970  0.000121 -8.174532  0.001980
+   scf:   25     -922.824304     -922.824305     -922.895970  0.000226 -8.174840  0.001358
+   scf:   26     -922.824304     -922.824304     -922.895970  0.000071 -8.174961  0.001116
+   scf:   27     -922.824304     -922.824304     -922.895970  0.000068 -8.175136  0.001081
+   scf:   28     -922.824304     -922.824304     -922.895970  0.000023 -8.175184  0.001083
+   scf:   29     -922.824305     -922.824305     -922.895970  0.000055 -8.175258  0.001058
+   scf:   30     -922.824305     -922.824305     -922.895970  0.000024 -8.175274  0.001027
+   scf:   31     -922.824305     -922.824305     -922.895970  0.000065 -8.175318  0.000915
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000650548
+max |H_out - H_in|      (eV) :     0.0009145346
+SCF cycle converged after 31 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -922.8243
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.000182    0.000568   -0.000081
+----------------------------------------
+   Max    3.108832
+   Res    1.095178    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    3.108832    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -3.18       -0.05       -0.01       -0.00       -0.01        0.02
+(Free)E + p*V (eV/cell)     -917.5129
+Target enthalpy (eV/cell)     -922.8960
+
+siesta: Stress tensor (static) (eV/Ang**3):
+         0.000059    0.000049   -0.000004
+         0.000049   -0.000002   -0.000006
+        -0.000004   -0.000006   -0.000004
+
+siesta: Pressure (static):         -0.02763740  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.001984    0.000014   -0.000005
+         0.000014   -0.000030   -0.000001
+        -0.000005   -0.000001   -0.000006
+
+siesta: Pressure (total):          1.07808812  kBar
+
+siesta: Temp_ion =   21095.664 K
+
+                     ====================================
+                        Begin MD step =     12
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 12
+  <sparsity:sparsity for geom step 12
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:    12
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 12
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         14.01473913
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -921.786418     -922.054016     -922.124353  0.101339 -8.585057  1.051523
+   scf:    2     -917.491163     -920.642028     -920.666707  0.565205 -8.118493  3.979164
+   scf:    3     -922.346122     -922.087470     -922.158880  0.461474 -8.513792  0.405089
+   scf:    4     -922.093214     -922.090554     -922.162123  0.012569 -8.508452  0.372374
+   scf:    5     -922.061657     -922.087408     -922.157920  0.091776 -8.457499  0.337839
+   scf:    6     -922.087033     -922.087234     -922.157705  0.001674 -8.442701  0.327919
+   scf:    7     -922.091699     -922.089774     -922.160517  0.008782 -8.366361  0.243124
+   scf:    8     -922.095355     -922.092787     -922.163871  0.013028 -8.349489  0.195778
+   scf:    9     -922.097579     -922.096460     -922.168042  0.030896 -8.312231  0.103141
+   scf:   10     -922.096878     -922.096710     -922.168330  0.004807 -8.307060  0.093302
+   scf:   11     -922.096558     -922.096798     -922.168460  0.008503 -8.295980  0.069116
+   scf:   12     -922.096959     -922.096883     -922.168541  0.001265 -8.295606  0.060552
+   scf:   13     -922.097119     -922.097056     -922.168692  0.004858 -8.295047  0.050765
+   scf:   14     -922.097092     -922.097076     -922.168705  0.001063 -8.295669  0.051998
+   scf:   15     -922.096984     -922.097074     -922.168665  0.005108 -8.300024  0.055074
+   scf:   16     -922.097086     -922.097081     -922.168668  0.000404 -8.302129  0.051064
+   scf:   17     -922.097147     -922.097118     -922.168708  0.000584 -8.308089  0.034563
+   scf:   18     -922.097174     -922.097149     -922.168749  0.001176 -8.309874  0.025597
+   scf:   19     -922.097183     -922.097176     -922.168793  0.002190 -8.312605  0.012854
+   scf:   20     -922.097179     -922.097178     -922.168799  0.000580 -8.313005  0.011316
+   scf:   21     -922.097166     -922.097175     -922.168803  0.001169 -8.313831  0.010624
+   scf:   22     -922.097176     -922.097176     -922.168804  0.000051 -8.313897  0.010200
+   scf:   23     -922.097179     -922.097178     -922.168806  0.000186 -8.314159  0.008069
+   scf:   24     -922.097182     -922.097180     -922.168807  0.000125 -8.314194  0.008119
+   scf:   25     -922.097190     -922.097186     -922.168809  0.000481 -8.314316  0.008666
+   scf:   26     -922.097189     -922.097187     -922.168810  0.000115 -8.314345  0.007776
+   scf:   27     -922.097191     -922.097189     -922.168812  0.000153 -8.314400  0.005276
+   scf:   28     -922.097190     -922.097190     -922.168812  0.000084 -8.314416  0.004005
+   scf:   29     -922.097189     -922.097189     -922.168813  0.000172 -8.314445  0.002842
+   scf:   30     -922.097189     -922.097189     -922.168813  0.000064 -8.314456  0.002799
+   scf:   31     -922.097188     -922.097189     -922.168813  0.000139 -8.314487  0.002604
+   scf:   32     -922.097188     -922.097188     -922.168813  0.000019 -8.314498  0.002480
+   scf:   33     -922.097188     -922.097188     -922.168814  0.000062 -8.314550  0.001895
+   scf:   34     -922.097189     -922.097188     -922.168814  0.000009 -8.314573  0.001712
+   scf:   35     -922.097189     -922.097189     -922.168814  0.000032 -8.314646  0.001420
+   scf:   36     -922.097189     -922.097189     -922.168814  0.000016 -8.314674  0.001374
+   scf:   37     -922.097189     -922.097189     -922.168814  0.000029 -8.314714  0.001326
+   scf:   38     -922.097189     -922.097189     -922.168814  0.000011 -8.314717  0.001165
+   scf:   39     -922.097189     -922.097189     -922.168814  0.000014 -8.314714  0.000867
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000139581
+max |H_out - H_in|      (eV) :     0.0008673339
+SCF cycle converged after 39 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -922.0972
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.001263   -0.000121   -0.000487
+----------------------------------------
+   Max    4.728543
+   Res    2.426161    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    4.728543    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -3.93       -0.13       -0.18       -0.12       -0.29       -0.11
+(Free)E + p*V (eV/cell)     -915.1146
+Target enthalpy (eV/cell)     -922.1688
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.000436   -0.000033   -0.000167
+        -0.000033   -0.000052   -0.000079
+        -0.000167   -0.000079   -0.000112
+
+siesta: Pressure (static):          0.32054484  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.002452   -0.000071   -0.000178
+        -0.000071   -0.000080   -0.000074
+        -0.000178   -0.000074   -0.000113
+
+siesta: Pressure (total):          1.41275885  kBar
+
+siesta: Temp_ion =   19228.618 K
+
+                     ====================================
+                        Begin MD step =     13
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 13
+  <sparsity:sparsity for geom step 13
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:    13
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 13
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         13.94353260
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -919.071838     -920.668452     -920.729709  0.239895 -8.367720  1.863667
+   scf:    2     -893.051040     -912.176239     -912.178120  0.903592 -8.059152 10.574712
+   scf:    3     -922.505217     -920.972920     -921.043883  0.656394 -8.405579  0.162505
+   scf:    4     -921.001841     -920.989682     -921.061283  0.045418 -8.404248  0.105819
+   scf:    5     -920.999127     -920.994904     -921.066571  0.023939 -8.404172  0.107474
+   scf:    6     -921.000974     -920.998994     -921.070433  0.035092 -8.404265  0.105157
+   scf:    7     -920.999720     -920.999431     -921.070745  0.009378 -8.404458  0.100714
+   scf:    8     -920.998624     -920.999402     -921.070336  0.021079 -8.405106  0.085961
+   scf:    9     -920.998909     -920.999191     -921.069986  0.006404 -8.405586  0.074766
+   scf:   10     -920.998397     -920.998862     -921.069472  0.007988 -8.406860  0.043465
+   scf:   11     -920.999689     -920.999298     -921.070014  0.003999 -8.407469  0.029496
+   scf:   12     -921.000344     -920.999905     -921.070840  0.009357 -8.407878  0.023429
+   scf:   13     -921.000286     -921.000130     -921.071195  0.006278 -8.407832  0.020369
+   scf:   14     -921.000231     -921.000224     -921.071420  0.007078 -8.407633  0.018339
+   scf:   15     -921.000194     -921.000217     -921.071462  0.002971 -8.407409  0.017596
+   scf:   16     -921.000057     -921.000154     -921.071468  0.004391 -8.406873  0.017876
+   scf:   17     -921.000087     -921.000122     -921.071457  0.001419 -8.406411  0.017182
+   scf:   18     -921.000074     -921.000100     -921.071449  0.001019 -8.405477  0.015153
+   scf:   19     -921.000143     -921.000122     -921.071463  0.000579 -8.404761  0.013162
+   scf:   20     -921.000213     -921.000170     -921.071489  0.001552 -8.403611  0.012522
+   scf:   21     -921.000239     -921.000206     -921.071504  0.001414 -8.402668  0.011833
+   scf:   22     -921.000270     -921.000241     -921.071511  0.001713 -8.401285  0.011570
+   scf:   23     -921.000265     -921.000254     -921.071513  0.000718 -8.400280  0.010735
+   scf:   24     -921.000261     -921.000258     -921.071514  0.000171 -8.399307  0.009436
+   scf:   25     -921.000252     -921.000255     -921.071516  0.000338 -8.398839  0.008427
+   scf:   26     -921.000242     -921.000249     -921.071518  0.000538 -8.398465  0.007330
+   scf:   27     -921.000238     -921.000243     -921.071519  0.000406 -8.398304  0.006592
+   scf:   28     -921.000228     -921.000236     -921.071519  0.000521 -8.398127  0.005508
+   scf:   29     -921.000226     -921.000231     -921.071519  0.000307 -8.398032  0.005448
+   scf:   30     -921.000222     -921.000227     -921.071519  0.000292 -8.397939  0.005683
+   scf:   31     -921.000227     -921.000227     -921.071519  0.000076 -8.397938  0.005511
+   scf:   32     -921.000233     -921.000230     -921.071520  0.000154 -8.398011  0.005064
+   scf:   33     -921.000237     -921.000234     -921.071520  0.000196 -8.398132  0.004581
+   scf:   34     -921.000242     -921.000238     -921.071521  0.000253 -8.398352  0.003899
+   scf:   35     -921.000244     -921.000241     -921.071521  0.000184 -8.398621  0.003993
+   scf:   36     -921.000246     -921.000244     -921.071521  0.000145 -8.399030  0.003960
+   scf:   37     -921.000244     -921.000244     -921.071521  0.000026 -8.399416  0.003633
+   scf:   38     -921.000242     -921.000243     -921.071521  0.000064 -8.399829  0.003329
+   scf:   39     -921.000241     -921.000242     -921.071521  0.000094 -8.400143  0.003625
+   scf:   40     -921.000239     -921.000240     -921.071521  0.000105 -8.400466  0.003797
+   scf:   41     -921.000238     -921.000239     -921.071521  0.000072 -8.400729  0.003808
+   scf:   42     -921.000238     -921.000239     -921.071521  0.000053 -8.401025  0.003697
+   scf:   43     -921.000238     -921.000239     -921.071521  0.000034 -8.401267  0.003488
+   scf:   44     -921.000239     -921.000239     -921.071521  0.000041 -8.401513  0.003163
+   scf:   45     -921.000240     -921.000239     -921.071522  0.000035 -8.401683  0.002827
+   scf:   46     -921.000240     -921.000240     -921.071522  0.000039 -8.401829  0.002424
+   scf:   47     -921.000241     -921.000240     -921.071522  0.000029 -8.401911  0.002069
+   scf:   48     -921.000241     -921.000241     -921.071522  0.000032 -8.401967  0.002109
+   scf:   49     -921.000241     -921.000241     -921.071522  0.000025 -8.401979  0.002215
+   scf:   50     -921.000241     -921.000241     -921.071522  0.000028 -8.401959  0.002265
+   scf:   51     -921.000240     -921.000241     -921.071522  0.000023 -8.401906  0.002231
+   scf:   52     -921.000240     -921.000240     -921.071522  0.000025 -8.401808  0.002108
+   scf:   53     -921.000240     -921.000240     -921.071522  0.000019 -8.401688  0.001922
+   scf:   54     -921.000240     -921.000240     -921.071522  0.000018 -8.401521  0.001638
+   scf:   55     -921.000240     -921.000240     -921.071522  0.000011 -8.401353  0.001336
+   scf:   56     -921.000240     -921.000240     -921.071522  0.000010 -8.401154  0.001105
+   scf:   57     -921.000240     -921.000240     -921.071522  0.000009 -8.400979  0.001254
+   scf:   58     -921.000240     -921.000240     -921.071522  0.000010 -8.400795  0.001359
+   scf:   59     -921.000240     -921.000240     -921.071522  0.000008 -8.400650  0.001396
+   scf:   60     -921.000240     -921.000240     -921.071522  0.000009 -8.400508  0.001390
+   scf:   61     -921.000240     -921.000240     -921.071522  0.000009 -8.400407  0.001349
+   scf:   62     -921.000240     -921.000240     -921.071522  0.000012 -8.400313  0.001274
+   scf:   63     -921.000240     -921.000240     -921.071522  0.000011 -8.400251  0.001188
+   scf:   64     -921.000240     -921.000240     -921.071522  0.000013 -8.400198  0.001073
+   scf:   65     -921.000240     -921.000240     -921.071522  0.000012 -8.400169  0.000961
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000119204
+max |H_out - H_in|      (eV) :     0.0009606199
+SCF cycle converged after 65 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -921.0002
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.000593   -0.000581   -0.000714
+----------------------------------------
+   Max    6.824584
+   Res    3.560693    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    6.824584    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -4.52       -0.22       -0.34       -0.23       -0.36       -0.12
+(Free)E + p*V (eV/cell)     -912.6063
+Target enthalpy (eV/cell)     -921.0715
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.000989   -0.000050   -0.000231
+        -0.000050   -0.000111   -0.000148
+        -0.000231   -0.000148   -0.000210
+
+siesta: Pressure (static):          0.69980192  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.002824   -0.000074   -0.000226
+        -0.000074   -0.000139   -0.000144
+        -0.000226   -0.000144   -0.000212
+
+siesta: Pressure (total):          1.69535087  kBar
+
+siesta: Temp_ion =   16514.589 K
+
+                     ====================================
+                        Begin MD step =     14
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 14
+  <sparsity:sparsity for geom step 14
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:    14
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 14
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         13.89058045
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -916.462362     -919.511103     -919.516871  0.356973 -8.190734  2.914707
+   scf:    2     -911.081685     -917.660591     -917.660752  0.868971 -6.480411  6.559047
+   scf:    3     -919.799511     -919.204461     -919.245652  0.379534 -7.742266  3.963949
+   scf:    4     -919.778601     -920.060463     -920.099428  0.737389 -8.012261  0.844378
+   scf:    5     -920.064584     -920.068199     -920.105475  0.058648 -8.039720  0.808983
+   scf:    6     -920.113371     -920.091354     -920.132660  0.027419 -8.042728  0.750579
+   scf:    7     -919.893155     -920.127958     -920.198899  0.410129 -8.068218  0.492532
+   scf:    8     -920.211737     -920.180022     -920.248700  0.106131 -8.067310  0.283690
+   scf:    9     -920.198645     -920.193027     -920.258677  0.066301 -8.067457  0.197844
+   scf:   10     -920.196089     -920.194970     -920.259443  0.022509 -8.068272  0.193134
+   scf:   11     -920.195477     -920.195878     -920.258864  0.027365 -8.070711  0.180774
+   scf:   12     -920.197014     -920.196520     -920.259346  0.004986 -8.073623  0.161803
+   scf:   13     -920.198837     -920.197767     -920.261056  0.004527 -8.078523  0.140732
+   scf:   14     -920.199779     -920.198901     -920.262946  0.010623 -8.084379  0.141868
+   scf:   15     -920.199819     -920.199628     -920.264707  0.016665 -8.093921  0.130397
+   scf:   16     -920.198868     -920.199438     -920.265287  0.014143 -8.104166  0.106072
+   scf:   17     -920.197931     -920.198807     -920.265176  0.010567 -8.115660  0.104958
+   scf:   18     -920.198188     -920.198522     -920.265043  0.003165 -8.124646  0.109724
+   scf:   19     -920.198554     -920.198551     -920.265059  0.001455 -8.133940  0.107698
+   scf:   20     -920.199050     -920.198814     -920.265202  0.003299 -8.142592  0.098183
+   scf:   21     -920.199526     -920.199195     -920.265388  0.005198 -8.152801  0.078657
+   scf:   22     -920.199759     -920.199496     -920.265517  0.004535 -8.160920  0.055172
+   scf:   23     -920.199872     -920.199696     -920.265596  0.003082 -8.166578  0.046683
+   scf:   24     -920.199886     -920.199796     -920.265646  0.001172 -8.169064  0.043200
+   scf:   25     -920.199913     -920.199858     -920.265686  0.000480 -8.170149  0.041585
+   scf:   26     -920.199928     -920.199894     -920.265715  0.000482 -8.170281  0.039267
+   scf:   27     -920.199961     -920.199929     -920.265744  0.000556 -8.169961  0.035879
+   scf:   28     -920.199990     -920.199961     -920.265768  0.000500 -8.169267  0.031868
+   scf:   29     -920.200038     -920.200001     -920.265796  0.000588 -8.167931  0.028039
+   scf:   30     -920.200075     -920.200040     -920.265819  0.000471 -8.166090  0.030658
+   scf:   31     -920.200110     -920.200077     -920.265836  0.000541 -8.163420  0.032474
+   scf:   32     -920.200116     -920.200098     -920.265844  0.000498 -8.160694  0.030798
+   scf:   33     -920.200110     -920.200105     -920.265846  0.000518 -8.158011  0.026218
+   scf:   34     -920.200095     -920.200101     -920.265846  0.000396 -8.156056  0.020577
+   scf:   35     -920.200080     -920.200091     -920.265847  0.000336 -8.154559  0.015733
+   scf:   36     -920.200069     -920.200081     -920.265849  0.000216 -8.153642  0.016688
+   scf:   37     -920.200058     -920.200070     -920.265851  0.000230 -8.152974  0.016721
+   scf:   38     -920.200052     -920.200061     -920.265854  0.000202 -8.152584  0.016096
+   scf:   39     -920.200045     -920.200053     -920.265858  0.000204 -8.152292  0.014941
+   scf:   40     -920.200043     -920.200048     -920.265861  0.000154 -8.152139  0.013496
+   scf:   41     -920.200040     -920.200044     -920.265864  0.000172 -8.152058  0.011428
+   scf:   42     -920.200042     -920.200043     -920.265867  0.000164 -8.152083  0.009110
+   scf:   43     -920.200046     -920.200045     -920.265869  0.000188 -8.152220  0.010084
+   scf:   44     -920.200053     -920.200049     -920.265871  0.000158 -8.152455  0.010462
+   scf:   45     -920.200061     -920.200055     -920.265873  0.000132 -8.152793  0.009939
+   scf:   46     -920.200067     -920.200061     -920.265873  0.000147 -8.153142  0.008678
+   scf:   47     -920.200073     -920.200067     -920.265874  0.000151 -8.153498  0.006937
+   scf:   48     -920.200076     -920.200072     -920.265874  0.000113 -8.153780  0.005297
+   scf:   49     -920.200078     -920.200075     -920.265874  0.000089 -8.154024  0.005307
+   scf:   50     -920.200078     -920.200077     -920.265874  0.000075 -8.154197  0.005416
+   scf:   51     -920.200079     -920.200078     -920.265874  0.000082 -8.154346  0.005302
+   scf:   52     -920.200078     -920.200078     -920.265875  0.000072 -8.154451  0.005026
+   scf:   53     -920.200077     -920.200078     -920.265875  0.000079 -8.154548  0.004564
+   scf:   54     -920.200076     -920.200077     -920.265875  0.000070 -8.154616  0.003988
+   scf:   55     -920.200075     -920.200076     -920.265876  0.000078 -8.154672  0.003170
+   scf:   56     -920.200074     -920.200075     -920.265876  0.000063 -8.154698  0.003136
+   scf:   57     -920.200072     -920.200074     -920.265876  0.000049 -8.154694  0.003290
+   scf:   58     -920.200072     -920.200073     -920.265876  0.000032 -8.154660  0.003108
+   scf:   59     -920.200071     -920.200072     -920.265876  0.000034 -8.154606  0.002666
+   scf:   60     -920.200072     -920.200072     -920.265876  0.000033 -8.154549  0.002129
+   scf:   61     -920.200072     -920.200072     -920.265876  0.000038 -8.154495  0.001552
+   scf:   62     -920.200072     -920.200072     -920.265877  0.000037 -8.154454  0.001375
+   scf:   63     -920.200073     -920.200072     -920.265877  0.000038 -8.154419  0.001414
+   scf:   64     -920.200073     -920.200073     -920.265877  0.000032 -8.154395  0.001385
+   scf:   65     -920.200073     -920.200073     -920.265877  0.000033 -8.154377  0.001307
+   scf:   66     -920.200074     -920.200073     -920.265877  0.000028 -8.154368  0.001195
+   scf:   67     -920.200074     -920.200074     -920.265877  0.000029 -8.154366  0.001028
+   scf:   68     -920.200074     -920.200074     -920.265877  0.000022 -8.154374  0.000881
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000224767
+max |H_out - H_in|      (eV) :     0.0008810718
+SCF cycle converged after 68 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -920.2001
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.010065   -0.001278   -0.004121
+----------------------------------------
+   Max    7.350309
+   Res    3.352355    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    7.350309    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -4.54       -0.34       -0.40       -0.27       -0.17        0.00
+(Free)E + p*V (eV/cell)     -911.4811
+Target enthalpy (eV/cell)     -920.2659
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.001318    0.000028   -0.000113
+         0.000028   -0.000165   -0.000148
+        -0.000113   -0.000148   -0.000211
+
+siesta: Pressure (static):          0.90432190  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.002831    0.000002   -0.000104
+         0.000002   -0.000213   -0.000171
+        -0.000104   -0.000171   -0.000249
+
+siesta: Pressure (total):          1.75935382  kBar
+
+siesta: Temp_ion =   14517.310 K
+
+                     ====================================
+                        Begin MD step =     15
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 15
+  <sparsity:sparsity for geom step 15
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:    15
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 15
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         13.90412702
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -902.967011     -914.989328     -914.989328  0.571397 -7.518438 10.264782
+   scf:    2     -616.471566     -825.468641     -825.468641  2.419525 -0.152854 50.515937
+   scf:    3     -956.952594     -916.484328     -916.485897  1.321798 -6.584123  8.937581
+   scf:    4     -897.782821     -915.018056     -915.018056  1.110987 -7.508629 10.307699
+   scf:    5     -921.907850     -919.800222     -919.800269  0.465825 -7.121624  2.627271
+   scf:    6     -917.758881     -919.624527     -919.625069  0.354681 -6.925528  3.428046
+   scf:    7     -920.182640     -920.157227     -920.157420  0.191416 -7.040454  0.660596
+   scf:    8     -920.169959     -920.163661     -920.163895  0.005426 -7.040263  0.608017
+   scf:    9     -920.227658     -920.219491     -920.222692  0.132021 -7.038351  0.464997
+   scf:   10     -920.213703     -920.219391     -920.221595  0.042837 -7.042878  0.373071
+   scf:   11     -920.221380     -920.220417     -920.222857  0.002618 -7.045109  0.363636
+   scf:   12     -920.229810     -920.225619     -920.230407  0.015071 -7.056867  0.300589
+   scf:   13     -920.236392     -920.231798     -920.242753  0.026209 -7.068701  0.210834
+   scf:   14     -920.150270     -920.208234     -920.240530  0.104705 -7.086312  0.638467
+   scf:   15     -920.229789     -920.233238     -920.247113  0.093270 -7.073091  0.177774
+   scf:   16     -920.234094     -920.233728     -920.249303  0.006668 -7.075451  0.163119
+   scf:   17     -920.230977     -920.233114     -920.254576  0.022191 -7.083667  0.219422
+   scf:   18     -920.234202     -920.233710     -920.254594  0.004537 -7.084404  0.180849
+   scf:   19     -920.234699     -920.234257     -920.254713  0.004892 -7.086507  0.141178
+   scf:   20     -920.234961     -920.234634     -920.255181  0.002362 -7.089884  0.125927
+   scf:   21     -920.234918     -920.234842     -920.256097  0.003539 -7.096382  0.119981
+   scf:   22     -920.234570     -920.234714     -920.256514  0.002013 -7.098343  0.123357
+   scf:   23     -920.232380     -920.233688     -920.258064  0.010768 -7.108019  0.122276
+   scf:   24     -920.228208     -920.231207     -920.258966  0.016165 -7.121551  0.104344
+   scf:   25     -920.226007     -920.228748     -920.258785  0.012591 -7.132660  0.074388
+   scf:   26     -920.225090     -920.226980     -920.258318  0.008045 -7.141701  0.047796
+   scf:   27     -920.227400     -920.227193     -920.258397  0.001144 -7.144208  0.034231
+   scf:   28     -920.228504     -920.227857     -920.258623  0.002349 -7.146979  0.037501
+   scf:   29     -920.229381     -920.228630     -920.258856  0.003103 -7.149215  0.041908
+   scf:   30     -920.230011     -920.229329     -920.259034  0.002982 -7.150945  0.044243
+   scf:   31     -920.231425     -920.230400     -920.259237  0.004869 -7.153851  0.045682
+   scf:   32     -920.232487     -920.231469     -920.259337  0.005312 -7.157406  0.042831
+   scf:   33     -920.233483     -920.232505     -920.259306  0.005715 -7.161926  0.033747
+   scf:   34     -920.233597     -920.233061     -920.259229  0.003275 -7.165349  0.023280
+   scf:   35     -920.233402     -920.233234     -920.259207  0.000960 -7.167264  0.013997
+   scf:   36     -920.233130     -920.233183     -920.259231  0.000443 -7.167968  0.014088
+   scf:   37     -920.232891     -920.233039     -920.259270  0.000919 -7.168261  0.012434
+   scf:   38     -920.232729     -920.232885     -920.259302  0.000930 -7.168243  0.010556
+   scf:   39     -920.232543     -920.232715     -920.259330  0.001006 -7.168112  0.010460
+   scf:   40     -920.232430     -920.232573     -920.259348  0.000827 -7.167940  0.011507
+   scf:   41     -920.232197     -920.232386     -920.259368  0.001069 -7.167671  0.012280
+   scf:   42     -920.232015     -920.232202     -920.259381  0.001032 -7.167362  0.012396
+   scf:   43     -920.231676     -920.231941     -920.259392  0.001423 -7.166869  0.011997
+   scf:   44     -920.231446     -920.231695     -920.259394  0.001307 -7.166328  0.010581
+   scf:   45     -920.231219     -920.231459     -920.259389  0.001229 -7.165698  0.007832
+   scf:   46     -920.231220     -920.231339     -920.259385  0.000611 -7.165229  0.005007
+   scf:   47     -920.231279     -920.231309     -920.259384  0.000158 -7.164890  0.005023
+   scf:   48     -920.231377     -920.231343     -920.259386  0.000175 -7.164723  0.004727
+   scf:   49     -920.231464     -920.231404     -920.259389  0.000312 -7.164623  0.004196
+   scf:   50     -920.231527     -920.231466     -920.259392  0.000320 -7.164575  0.003645
+   scf:   51     -920.231613     -920.231540     -920.259394  0.000386 -7.164537  0.003443
+   scf:   52     -920.231682     -920.231611     -920.259396  0.000372 -7.164511  0.003714
+   scf:   53     -920.231796     -920.231703     -920.259398  0.000487 -7.164480  0.003806
+   scf:   54     -920.231879     -920.231791     -920.259399  0.000465 -7.164450  0.003521
+   scf:   55     -920.231961     -920.231876     -920.259398  0.000450 -7.164415  0.002815
+   scf:   56     -920.231972     -920.231924     -920.259398  0.000251 -7.164386  0.001953
+   scf:   57     -920.231960     -920.231942     -920.259398  0.000090 -7.164361  0.001184
+   scf:   58     -920.231932     -920.231937     -920.259398  0.000032 -7.164343  0.001186
+   scf:   59     -920.231909     -920.231923     -920.259398  0.000079 -7.164327  0.001085
+   scf:   60     -920.231892     -920.231908     -920.259399  0.000085 -7.164314  0.000957
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000850053
+max |H_out - H_in|      (eV) :     0.0009569658
+SCF cycle converged after 60 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -920.2319
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.018773   -0.001940    0.001361
+----------------------------------------
+   Max    5.723172
+   Res    2.885648    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    5.723172    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -2.90       -0.61       -0.77       -0.49       -0.18       -0.17
+(Free)E + p*V (eV/cell)     -913.1311
+Target enthalpy (eV/cell)     -920.2594
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.000656   -0.000026   -0.000076
+        -0.000026   -0.000269   -0.000207
+        -0.000076   -0.000207   -0.000341
+
+siesta: Pressure (static):          0.67596743  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.001809   -0.000105   -0.000110
+        -0.000105   -0.000382   -0.000307
+        -0.000110   -0.000307   -0.000483
+
+siesta: Pressure (total):          1.42759155  kBar
+
+siesta: Temp_ion =   14819.487 K
+
+                     ====================================
+                        Begin MD step =     16
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 16
+  <sparsity:sparsity for geom step 16
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:    16
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 16
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         14.04648309
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -910.182369     -918.171092     -918.171092  0.515807 -6.463497  9.954216
+   scf:    2     -606.804494     -822.532614     -822.532614  2.266333 -0.045597 50.787908
+   scf:    3     -916.914136     -920.879227     -920.879227  1.967001 -5.967874  4.336401
+   scf:    4     -920.617856     -921.469771     -921.469877  0.396966 -5.664400  1.714566
+   scf:    5     -921.539324     -921.610146     -921.610167  0.148943 -5.751116  0.813433
+   scf:    6     -921.624244     -921.622331     -921.622368  0.031307 -5.726888  0.352686
+   scf:    7     -921.632509     -921.627538     -921.627584  0.008928 -5.720188  0.286814
+   scf:    8     -921.656064     -921.642426     -921.642505  0.026334 -5.704158  0.242708
+   scf:    9     -921.670929     -921.657378     -921.657512  0.030625 -5.689185  0.224010
+   scf:   10     -921.683290     -921.671411     -921.671648  0.038732 -5.673600  0.258245
+   scf:   11     -921.683757     -921.677945     -921.678262  0.021533 -5.666825  0.229196
+   scf:   12     -921.675835     -921.680973     -921.681721  0.074923 -5.645619  0.270194
+   scf:   13     -921.683987     -921.684270     -921.684740  0.045875 -5.659339  0.139581
+   scf:   14     -921.683195     -921.683850     -921.684278  0.010821 -5.663027  0.095215
+   scf:   15     -921.683542     -921.683737     -921.684161  0.004500 -5.664728  0.089747
+   scf:   16     -921.683907     -921.683839     -921.684279  0.001722 -5.665295  0.102085
+   scf:   17     -921.684328     -921.684095     -921.684571  0.001850 -5.665167  0.115660
+   scf:   18     -921.685160     -921.684649     -921.685230  0.002919 -5.664039  0.123599
+   scf:   19     -921.686358     -921.685558     -921.686455  0.006284 -5.660761  0.108755
+   scf:   20     -921.686067     -921.685970     -921.687727  0.012527 -5.655008  0.038882
+   scf:   21     -921.685286     -921.685666     -921.687887  0.005350 -5.652904  0.015789
+   scf:   22     -921.685818     -921.685743     -921.687886  0.000662 -5.653272  0.014108
+   scf:   23     -921.685938     -921.685842     -921.687884  0.000692 -5.653823  0.014183
+   scf:   24     -921.685909     -921.685876     -921.687886  0.000312 -5.654080  0.015478
+   scf:   25     -921.685905     -921.685891     -921.687891  0.000197 -5.654280  0.016451
+   scf:   26     -921.685907     -921.685899     -921.687898  0.000262 -5.654530  0.016772
+   scf:   27     -921.685905     -921.685902     -921.687909  0.000371 -5.654890  0.016125
+   scf:   28     -921.685894     -921.685899     -921.687919  0.000413 -5.655325  0.014471
+   scf:   29     -921.685875     -921.685887     -921.687928  0.000407 -5.655793  0.015114
+   scf:   30     -921.685848     -921.685868     -921.687936  0.000395 -5.656286  0.015383
+   scf:   31     -921.685809     -921.685839     -921.687943  0.000423 -5.656853  0.014980
+   scf:   32     -921.685755     -921.685797     -921.687948  0.000453 -5.657517  0.013829
+   scf:   33     -921.685686     -921.685742     -921.687952  0.000457 -5.658276  0.011869
+   scf:   34     -921.685616     -921.685679     -921.687953  0.000379 -5.659045  0.009294
+   scf:   35     -921.685554     -921.685617     -921.687953  0.000318 -5.659750  0.007577
+   scf:   36     -921.685510     -921.685563     -921.687952  0.000224 -5.660329  0.007098
+   scf:   37     -921.685478     -921.685521     -921.687952  0.000134 -5.660779  0.006397
+   scf:   38     -921.685458     -921.685489     -921.687952  0.000135 -5.661108  0.005579
+   scf:   39     -921.685443     -921.685466     -921.687953  0.000184 -5.661347  0.005838
+   scf:   40     -921.685434     -921.685450     -921.687954  0.000218 -5.661512  0.005967
+   scf:   41     -921.685429     -921.685439     -921.687955  0.000238 -5.661624  0.005890
+   scf:   42     -921.685426     -921.685433     -921.687956  0.000245 -5.661689  0.005816
+   scf:   43     -921.685427     -921.685430     -921.687958  0.000250 -5.661717  0.006284
+   scf:   44     -921.685430     -921.685430     -921.687958  0.000246 -5.661711  0.006489
+   scf:   45     -921.685436     -921.685433     -921.687959  0.000243 -5.661672  0.006443
+   scf:   46     -921.685445     -921.685439     -921.687960  0.000228 -5.661603  0.006142
+   scf:   47     -921.685457     -921.685448     -921.687960  0.000205 -5.661501  0.005588
+   scf:   48     -921.685471     -921.685460     -921.687960  0.000166 -5.661372  0.004815
+   scf:   49     -921.685488     -921.685474     -921.687960  0.000118 -5.661219  0.003866
+   scf:   50     -921.685505     -921.685489     -921.687961  0.000078 -5.661052  0.003390
+   scf:   51     -921.685522     -921.685506     -921.687961  0.000058 -5.660876  0.003496
+   scf:   52     -921.685539     -921.685522     -921.687961  0.000056 -5.660702  0.003437
+   scf:   53     -921.685554     -921.685538     -921.687961  0.000089 -5.660531  0.003236
+   scf:   54     -921.685568     -921.685553     -921.687962  0.000117 -5.660370  0.002923
+   scf:   55     -921.685581     -921.685567     -921.687962  0.000138 -5.660220  0.002524
+   scf:   56     -921.685591     -921.685579     -921.687962  0.000147 -5.660084  0.002073
+   scf:   57     -921.685600     -921.685589     -921.687962  0.000149 -5.659962  0.002382
+   scf:   58     -921.685606     -921.685598     -921.687962  0.000140 -5.659856  0.002542
+   scf:   59     -921.685611     -921.685604     -921.687963  0.000127 -5.659765  0.002570
+   scf:   60     -921.685614     -921.685609     -921.687962  0.000106 -5.659691  0.002488
+   scf:   61     -921.685615     -921.685612     -921.687962  0.000086 -5.659630  0.002318
+   scf:   62     -921.685615     -921.685614     -921.687962  0.000063 -5.659583  0.002088
+   scf:   63     -921.685614     -921.685614     -921.687962  0.000041 -5.659547  0.001813
+   scf:   64     -921.685611     -921.685612     -921.687962  0.000021 -5.659520  0.001514
+   scf:   65     -921.685607     -921.685610     -921.687963  0.000014 -5.659502  0.001394
+   scf:   66     -921.685602     -921.685606     -921.687963  0.000023 -5.659492  0.001402
+   scf:   67     -921.685596     -921.685601     -921.687963  0.000039 -5.659490  0.001382
+   scf:   68     -921.685589     -921.685595     -921.687963  0.000052 -5.659494  0.001336
+   scf:   69     -921.685581     -921.685588     -921.687963  0.000063 -5.659506  0.001281
+   scf:   70     -921.685572     -921.685580     -921.687963  0.000069 -5.659525  0.001206
+   scf:   71     -921.685564     -921.685572     -921.687963  0.000070 -5.659551  0.001094
+   scf:   72     -921.685557     -921.685564     -921.687963  0.000064 -5.659581  0.000958
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000642849
+max |H_out - H_in|      (eV) :     0.0009579858
+SCF cycle converged after 72 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -921.6856
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.023160   -0.008955    0.006607
+----------------------------------------
+   Max    4.535640
+   Res    2.270287    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    4.535640    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -1.54       -0.79       -1.05       -0.69       -0.05       -0.31
+(Free)E + p*V (eV/cell)     -916.0495
+Target enthalpy (eV/cell)     -921.6880
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.000052   -0.000037    0.000044
+        -0.000037   -0.000272   -0.000218
+         0.000044   -0.000218   -0.000353
+
+siesta: Pressure (static):          0.36195260  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.000962   -0.000196   -0.000032
+        -0.000196   -0.000495   -0.000432
+        -0.000032   -0.000432   -0.000657
+
+siesta: Pressure (total):          1.12922174  kBar
+
+siesta: Temp_ion =   18111.549 K
+
+                     ====================================
+                        Begin MD step =     17
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 17
+  <sparsity:sparsity for geom step 17
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:    17
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 17
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         14.13240872
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -915.466951     -920.532052     -920.532052  0.501756 -5.483793  8.418584
+   scf:    2     -602.504700     -820.703498     -820.703498  2.040491 -0.751077 50.343536
+   scf:    3     -914.784738     -921.952305     -921.952305  1.918461 -5.127599  4.991418
+   scf:    4     -923.199503     -922.679769     -922.679769  0.141164 -4.726820  2.285623
+   scf:    5     -922.167129     -922.750731     -922.750737  0.253143 -4.481211  1.897654
+   scf:    6     -922.855090     -922.897115     -922.897116  0.136066 -4.591766  0.304704
+   scf:    7     -922.904164     -922.902483     -922.902484  0.018711 -4.574602  0.127615
+   scf:    8     -922.903752     -922.903173     -922.903174  0.003683 -4.572452  0.124487
+   scf:    9     -922.904921     -922.904066     -922.904067  0.003786 -4.572245  0.124736
+   scf:   10     -922.908154     -922.906201     -922.906202  0.009761 -4.573413  0.158110
+   scf:   11     -922.909364     -922.907833     -922.907835  0.008166 -4.576132  0.164679
+   scf:   12     -922.911696     -922.909933     -922.909934  0.014969 -4.582904  0.159251
+   scf:   13     -922.911248     -922.910645     -922.910647  0.007857 -4.588379  0.137797
+   scf:   14     -922.910789     -922.910861     -922.910864  0.011989 -4.598543  0.099151
+   scf:   15     -922.910678     -922.910786     -922.910789  0.002712 -4.602785  0.078392
+   scf:   16     -922.910022     -922.910454     -922.910457  0.003904 -4.610874  0.045110
+   scf:   17     -922.910403     -922.910431     -922.910434  0.000779 -4.613108  0.046188
+   scf:   18     -922.910308     -922.910385     -922.910388  0.001920 -4.619826  0.047263
+   scf:   19     -922.910494     -922.910440     -922.910443  0.000663 -4.622137  0.045593
+   scf:   20     -922.910857     -922.910657     -922.910661  0.002520 -4.629509  0.040150
+   scf:   21     -922.910908     -922.910785     -922.910788  0.001226 -4.631970  0.038574
+   scf:   22     -922.911240     -922.911022     -922.911026  0.002609 -4.636394  0.033698
+   scf:   23     -922.911182     -922.911104     -922.911107  0.000963 -4.637342  0.035132
+   scf:   24     -922.911377     -922.911248     -922.911252  0.002193 -4.639048  0.036668
+   scf:   25     -922.911340     -922.911295     -922.911299  0.000938 -4.639408  0.035840
+   scf:   26     -922.911460     -922.911387     -922.911390  0.002783 -4.640249  0.032415
+   scf:   27     -922.911429     -922.911409     -922.911413  0.001253 -4.640429  0.030016
+   scf:   28     -922.911419     -922.911421     -922.911424  0.002841 -4.640659  0.026877
+   scf:   29     -922.911410     -922.911416     -922.911419  0.000968 -4.640550  0.025533
+   scf:   30     -922.911366     -922.911394     -922.911397  0.001765 -4.640113  0.022247
+   scf:   31     -922.911380     -922.911387     -922.911390  0.000480 -4.639723  0.020476
+   scf:   32     -922.911356     -922.911373     -922.911376  0.000860 -4.638597  0.016084
+   scf:   33     -922.911370     -922.911371     -922.911374  0.000177 -4.637823  0.014549
+   scf:   34     -922.911373     -922.911372     -922.911375  0.000213 -4.635958  0.013942
+   scf:   35     -922.911385     -922.911379     -922.911382  0.000232 -4.634828  0.014887
+   scf:   36     -922.911407     -922.911393     -922.911396  0.000558 -4.632748  0.015963
+   scf:   37     -922.911414     -922.911404     -922.911407  0.000398 -4.631696  0.015906
+   scf:   38     -922.911438     -922.911422     -922.911424  0.000787 -4.629919  0.015293
+   scf:   39     -922.911440     -922.911431     -922.911434  0.000455 -4.629119  0.014535
+   scf:   40     -922.911460     -922.911446     -922.911449  0.000897 -4.627677  0.012727
+   scf:   41     -922.911459     -922.911453     -922.911455  0.000452 -4.627064  0.011530
+   scf:   42     -922.911469     -922.911462     -922.911464  0.000886 -4.625944  0.009227
+   scf:   43     -922.911467     -922.911465     -922.911467  0.000402 -4.625506  0.009512
+   scf:   44     -922.911468     -922.911467     -922.911469  0.000746 -4.624750  0.009829
+   scf:   45     -922.911467     -922.911467     -922.911470  0.000303 -4.624495  0.009748
+   scf:   46     -922.911464     -922.911466     -922.911468  0.000534 -4.624097  0.009380
+   scf:   47     -922.911464     -922.911465     -922.911468  0.000185 -4.624013  0.009012
+   scf:   48     -922.911462     -922.911464     -922.911466  0.000292 -4.623944  0.008131
+   scf:   49     -922.911464     -922.911464     -922.911466  0.000065 -4.624007  0.007578
+   scf:   50     -922.911464     -922.911464     -922.911467  0.000084 -4.624220  0.006813
+   scf:   51     -922.911466     -922.911465     -922.911468  0.000068 -4.624406  0.006378
+   scf:   52     -922.911469     -922.911467     -922.911470  0.000181 -4.624847  0.006398
+   scf:   53     -922.911470     -922.911469     -922.911472  0.000130 -4.625136  0.006511
+   scf:   54     -922.911474     -922.911471     -922.911474  0.000280 -4.625752  0.006511
+   scf:   55     -922.911474     -922.911473     -922.911476  0.000169 -4.626121  0.006304
+   scf:   56     -922.911476     -922.911474     -922.911477  0.000328 -4.626827  0.005745
+   scf:   57     -922.911476     -922.911475     -922.911478  0.000181 -4.627219  0.005289
+   scf:   58     -922.911477     -922.911476     -922.911479  0.000313 -4.627908  0.004444
+   scf:   59     -922.911476     -922.911476     -922.911479  0.000152 -4.628260  0.004684
+   scf:   60     -922.911476     -922.911476     -922.911479  0.000241 -4.628845  0.004909
+   scf:   61     -922.911476     -922.911476     -922.911479  0.000100 -4.629118  0.004844
+   scf:   62     -922.911476     -922.911476     -922.911479  0.000144 -4.629550  0.004567
+   scf:   63     -922.911477     -922.911476     -922.911479  0.000044 -4.629728  0.004279
+   scf:   64     -922.911477     -922.911477     -922.911480  0.000050 -4.629998  0.003657
+   scf:   65     -922.911477     -922.911477     -922.911480  0.000017 -4.630090  0.003324
+   scf:   66     -922.911478     -922.911477     -922.911480  0.000052 -4.630211  0.003172
+   scf:   67     -922.911478     -922.911478     -922.911480  0.000044 -4.630231  0.003028
+   scf:   68     -922.911478     -922.911478     -922.911481  0.000094 -4.630229  0.002810
+   scf:   69     -922.911478     -922.911478     -922.911481  0.000059 -4.630191  0.002837
+   scf:   70     -922.911479     -922.911479     -922.911481  0.000116 -4.630089  0.002806
+   scf:   71     -922.911479     -922.911479     -922.911482  0.000064 -4.630005  0.002710
+   scf:   72     -922.911479     -922.911479     -922.911482  0.000117 -4.629826  0.002457
+   scf:   73     -922.911479     -922.911479     -922.911482  0.000059 -4.629708  0.002253
+   scf:   74     -922.911479     -922.911479     -922.911482  0.000100 -4.629480  0.001865
+   scf:   75     -922.911479     -922.911479     -922.911482  0.000046 -4.629343  0.002022
+   scf:   76     -922.911479     -922.911479     -922.911482  0.000069 -4.629100  0.002207
+   scf:   77     -922.911479     -922.911479     -922.911482  0.000027 -4.628965  0.002221
+   scf:   78     -922.911479     -922.911479     -922.911482  0.000033 -4.628742  0.002162
+   scf:   79     -922.911479     -922.911479     -922.911482  0.000009 -4.628628  0.002054
+   scf:   80     -922.911479     -922.911479     -922.911482  0.000014 -4.628450  0.001812
+   scf:   81     -922.911479     -922.911479     -922.911482  0.000015 -4.628367  0.001630
+   scf:   82     -922.911479     -922.911479     -922.911482  0.000034 -4.628243  0.001287
+   scf:   83     -922.911479     -922.911479     -922.911482  0.000025 -4.628193  0.001083
+   scf:   84     -922.911479     -922.911479     -922.911482  0.000048 -4.628122  0.001174
+   scf:   85     -922.911479     -922.911479     -922.911482  0.000028 -4.628099  0.001218
+   scf:   86     -922.911479     -922.911479     -922.911482  0.000052 -4.628072  0.001263
+   scf:   87     -922.911479     -922.911479     -922.911482  0.000027 -4.628070  0.001254
+   scf:   88     -922.911480     -922.911480     -922.911482  0.000050 -4.628079  0.001208
+   scf:   89     -922.911480     -922.911480     -922.911482  0.000024 -4.628093  0.001158
+   scf:   90     -922.911480     -922.911480     -922.911482  0.000041 -4.628129  0.001042
+   scf:   91     -922.911480     -922.911480     -922.911482  0.000018 -4.628158  0.000960
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000182091
+max |H_out - H_in|      (eV) :     0.0009596348
+SCF cycle converged after 91 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -922.9115
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.023106   -0.012365    0.006602
+----------------------------------------
+   Max    3.901026
+   Res    1.614186    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    3.901026    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -1.34       -0.64       -0.94       -0.53        0.01       -0.48
+(Free)E + p*V (eV/cell)     -918.0378
+Target enthalpy (eV/cell)     -922.9115
+
+siesta: Stress tensor (static) (eV/Ang**3):
+         0.000031   -0.000050    0.000115
+        -0.000050   -0.000030    0.000025
+         0.000115    0.000025   -0.000072
+
+siesta: Pressure (static):          0.03834521  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.000839   -0.000298    0.000009
+        -0.000298   -0.000402   -0.000330
+         0.000009   -0.000330   -0.000586
+
+siesta: Pressure (total):          0.97605867  kBar
+
+siesta: Temp_ion =   21029.970 K
+
+                     ====================================
+                        Begin MD step =     18
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 18
+  <sparsity:sparsity for geom step 18
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:    18
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 18
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         14.07380124
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -919.310526     -921.702803     -921.702803  0.345350 -4.320811  5.486284
+   scf:    2     -605.692571     -820.149978     -820.149978  1.825689 -1.938356 49.121183
+   scf:    3     -917.094695     -922.312240     -922.312240  1.819073 -4.219868  3.615249
+   scf:    4     -922.913047     -922.642716     -922.642716  0.068327 -4.202964  2.152601
+   scf:    5     -922.543103     -922.799280     -922.799281  0.173492 -3.999261  1.349033
+   scf:    6     -922.830265     -922.852683     -922.852683  0.074825 -4.073062  0.377905
+   scf:    7     -922.858115     -922.856284     -922.856284  0.011695 -4.063567  0.272801
+   scf:    8     -922.857330     -922.856841     -922.856841  0.002494 -4.064721  0.245654
+   scf:    9     -922.858436     -922.857739     -922.857739  0.004379 -4.070120  0.199414
+   scf:   10     -922.858959     -922.858387     -922.858387  0.002673 -4.077528  0.221920
+   scf:   11     -922.860064     -922.859334     -922.859334  0.004200 -4.095421  0.240489
+   scf:   12     -922.860386     -922.859907     -922.859907  0.002407 -4.112360  0.227935
+   scf:   13     -922.860653     -922.860362     -922.860362  0.003766 -4.137862  0.186935
+   scf:   14     -922.860665     -922.860546     -922.860546  0.002425 -4.153959  0.145156
+   scf:   15     -922.860633     -922.860633     -922.860633  0.002479 -4.170976  0.100469
+   scf:   16     -922.860714     -922.860687     -922.860687  0.001164 -4.178859  0.100854
+   scf:   17     -922.860734     -922.860730     -922.860730  0.001638 -4.187497  0.097372
+   scf:   18     -922.860804     -922.860772     -922.860772  0.001000 -4.191507  0.091950
+   scf:   19     -922.860879     -922.860837     -922.860837  0.001594 -4.197430  0.079849
+   scf:   20     -922.860952     -922.860899     -922.860899  0.000972 -4.200924  0.068485
+   scf:   21     -922.861097     -922.861007     -922.861007  0.001511 -4.206571  0.063534
+   scf:   22     -922.861179     -922.861098     -922.861098  0.001069 -4.210101  0.067753
+   scf:   23     -922.861295     -922.861205     -922.861205  0.001687 -4.213961  0.065266
+   scf:   24     -922.861316     -922.861264     -922.861264  0.001160 -4.215448  0.057463
+   scf:   25     -922.861345     -922.861310     -922.861310  0.001186 -4.216209  0.046082
+   scf:   26     -922.861345     -922.861329     -922.861329  0.000562 -4.215929  0.037624
+   scf:   27     -922.861354     -922.861344     -922.861344  0.000545 -4.215144  0.041728
+   scf:   28     -922.861356     -922.861350     -922.861351  0.000245 -4.214342  0.042789
+   scf:   29     -922.861363     -922.861358     -922.861358  0.000390 -4.212762  0.043195
+   scf:   30     -922.861367     -922.861363     -922.861363  0.000255 -4.211333  0.042203
+   scf:   31     -922.861373     -922.861369     -922.861369  0.000438 -4.208210  0.038891
+   scf:   32     -922.861373     -922.861372     -922.861372  0.000388 -4.205235  0.034616
+   scf:   33     -922.861364     -922.861369     -922.861369  0.000637 -4.200624  0.026912
+   scf:   34     -922.861359     -922.861365     -922.861365  0.000477 -4.197322  0.020405
+   scf:   35     -922.861351     -922.861359     -922.861359  0.000472 -4.193982  0.022499
+   scf:   36     -922.861354     -922.861357     -922.861357  0.000297 -4.192222  0.024220
+   scf:   37     -922.861355     -922.861356     -922.861356  0.000310 -4.190546  0.025091
+   scf:   38     -922.861360     -922.861359     -922.861359  0.000186 -4.189657  0.024811
+   scf:   39     -922.861367     -922.861363     -922.861363  0.000204 -4.188673  0.023726
+   scf:   40     -922.861372     -922.861368     -922.861368  0.000114 -4.188030  0.022283
+   scf:   41     -922.861382     -922.861375     -922.861375  0.000140 -4.187363  0.019842
+   scf:   42     -922.861387     -922.861381     -922.861381  0.000148 -4.186980  0.017630
+   scf:   43     -922.861396     -922.861389     -922.861389  0.000217 -4.186626  0.014604
+   scf:   44     -922.861399     -922.861394     -922.861394  0.000179 -4.186489  0.012458
+   scf:   45     -922.861404     -922.861399     -922.861399  0.000235 -4.186449  0.012996
+   scf:   46     -922.861406     -922.861403     -922.861403  0.000181 -4.186547  0.012999
+   scf:   47     -922.861409     -922.861406     -922.861406  0.000237 -4.186820  0.012631
+   scf:   48     -922.861409     -922.861407     -922.861407  0.000184 -4.187201  0.011981
+   scf:   49     -922.861408     -922.861408     -922.861408  0.000230 -4.187771  0.010793
+   scf:   50     -922.861407     -922.861408     -922.861408  0.000166 -4.188383  0.009547
+   scf:   51     -922.861404     -922.861406     -922.861406  0.000175 -4.189211  0.007803
+   scf:   52     -922.861403     -922.861405     -922.861405  0.000104 -4.189884  0.008347
+   scf:   53     -922.861401     -922.861403     -922.861403  0.000110 -4.190721  0.009811
+   scf:   54     -922.861401     -922.861402     -922.861402  0.000077 -4.191349  0.010500
+   scf:   55     -922.861400     -922.861401     -922.861401  0.000079 -4.192064  0.010925
+   scf:   56     -922.861401     -922.861401     -922.861401  0.000044 -4.192604  0.010885
+   scf:   57     -922.861402     -922.861402     -922.861402  0.000053 -4.193257  0.010507
+   scf:   58     -922.861403     -922.861402     -922.861402  0.000056 -4.193705  0.009915
+   scf:   59     -922.861405     -922.861404     -922.861404  0.000081 -4.194228  0.008921
+   scf:   60     -922.861406     -922.861405     -922.861405  0.000072 -4.194590  0.007938
+   scf:   61     -922.861408     -922.861406     -922.861407  0.000095 -4.194934  0.006568
+   scf:   62     -922.861409     -922.861408     -922.861408  0.000077 -4.195183  0.005404
+   scf:   63     -922.861410     -922.861409     -922.861409  0.000097 -4.195375  0.005680
+   scf:   64     -922.861410     -922.861409     -922.861409  0.000075 -4.195479  0.005739
+   scf:   65     -922.861410     -922.861410     -922.861410  0.000093 -4.195579  0.005644
+   scf:   66     -922.861410     -922.861410     -922.861410  0.000068 -4.195600  0.005414
+   scf:   67     -922.861410     -922.861410     -922.861410  0.000080 -4.195522  0.004986
+   scf:   68     -922.861410     -922.861410     -922.861410  0.000055 -4.195448  0.004539
+   scf:   69     -922.861410     -922.861410     -922.861410  0.000062 -4.195297  0.003870
+   scf:   70     -922.861409     -922.861410     -922.861410  0.000041 -4.195147  0.003388
+   scf:   71     -922.861409     -922.861409     -922.861409  0.000048 -4.194907  0.004042
+   scf:   72     -922.861409     -922.861409     -922.861409  0.000035 -4.194697  0.004409
+   scf:   73     -922.861409     -922.861409     -922.861409  0.000040 -4.194356  0.004723
+   scf:   74     -922.861409     -922.861409     -922.861409  0.000026 -4.194111  0.004817
+   scf:   75     -922.861409     -922.861409     -922.861409  0.000025 -4.193752  0.004783
+   scf:   76     -922.861409     -922.861409     -922.861409  0.000025 -4.193473  0.004617
+   scf:   77     -922.861409     -922.861409     -922.861409  0.000038 -4.193106  0.004292
+   scf:   78     -922.861410     -922.861409     -922.861409  0.000036 -4.192870  0.003936
+   scf:   79     -922.861410     -922.861410     -922.861410  0.000048 -4.192607  0.003423
+   scf:   80     -922.861410     -922.861410     -922.861410  0.000040 -4.192392  0.002966
+   scf:   81     -922.861410     -922.861410     -922.861410  0.000049 -4.192205  0.002744
+   scf:   82     -922.861411     -922.861410     -922.861410  0.000037 -4.192053  0.002743
+   scf:   83     -922.861411     -922.861411     -922.861411  0.000044 -4.191942  0.002664
+   scf:   84     -922.861411     -922.861411     -922.861411  0.000031 -4.191847  0.002535
+   scf:   85     -922.861411     -922.861411     -922.861411  0.000035 -4.191806  0.002317
+   scf:   86     -922.861411     -922.861411     -922.861411  0.000025 -4.191802  0.002103
+   scf:   87     -922.861411     -922.861411     -922.861411  0.000030 -4.191822  0.001793
+   scf:   88     -922.861411     -922.861411     -922.861411  0.000022 -4.191824  0.001657
+   scf:   89     -922.861411     -922.861411     -922.861411  0.000026 -4.191898  0.001638
+   scf:   90     -922.861411     -922.861411     -922.861411  0.000018 -4.191976  0.001582
+   scf:   91     -922.861411     -922.861411     -922.861411  0.000019 -4.192094  0.001745
+   scf:   92     -922.861411     -922.861411     -922.861411  0.000011 -4.192203  0.001872
+   scf:   93     -922.861411     -922.861411     -922.861411  0.000010 -4.192352  0.001972
+   scf:   94     -922.861411     -922.861411     -922.861411  0.000010 -4.192477  0.001990
+   scf:   95     -922.861411     -922.861411     -922.861411  0.000016 -4.192675  0.001954
+   scf:   96     -922.861411     -922.861411     -922.861411  0.000015 -4.192800  0.001872
+   scf:   97     -922.861411     -922.861411     -922.861411  0.000020 -4.192948  0.001726
+   scf:   98     -922.861411     -922.861411     -922.861411  0.000017 -4.193056  0.001572
+   scf:   99     -922.861411     -922.861411     -922.861411  0.000021 -4.193176  0.001354
+   scf:  100     -922.861411     -922.861411     -922.861411  0.000016 -4.193296  0.001162
+   scf:  101     -922.861411     -922.861411     -922.861411  0.000019 -4.193380  0.001061
+   scf:  102     -922.861411     -922.861411     -922.861411  0.000013 -4.193431  0.001019
+   scf:  103     -922.861411     -922.861411     -922.861411  0.000015 -4.193480  0.000943
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000152536
+max |H_out - H_in|      (eV) :     0.0009433618
+SCF cycle converged after 103 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -922.8614
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.018103   -0.003145    0.010936
+----------------------------------------
+   Max    3.875828
+   Res    1.894006    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    3.875828    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -1.77       -0.31       -0.64       -0.17        0.13       -0.47
+(Free)E + p*V (eV/cell)     -918.3305
+Target enthalpy (eV/cell)     -922.8614
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.000160    0.000003    0.000170
+         0.000003    0.000263    0.000320
+         0.000170    0.000320    0.000237
+
+siesta: Pressure (static):         -0.18139451  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.001106   -0.000296    0.000078
+        -0.000296   -0.000191   -0.000105
+         0.000078   -0.000105   -0.000402
+
+siesta: Pressure (total):          0.90741826  kBar
+
+siesta: Temp_ion =   21077.018 K
+
+                     ====================================
+                        Begin MD step =     19
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 19
+  <sparsity:sparsity for geom step 19
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:    19
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 19
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         13.98461207
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -909.038765     -917.875450     -917.881777  0.835797 -4.620171  8.648880
+   scf:    2     -881.428593     -910.456183     -910.456183  1.188359 -7.163912 22.029587
+   scf:    3     -927.068953     -919.905287     -919.905287  0.431543 -5.413149  9.018292
+   scf:    4     -832.490185     -896.070434     -896.070434  1.921644 -3.637249 23.453806
+   scf:    5     -910.886160     -921.025905     -921.025905  1.872928 -4.965852  6.158099
+   scf:    6     -922.141562     -921.624529     -921.624529  0.082877 -4.861891  4.169456
+   scf:    7     -870.430557     -906.528630     -906.529574  1.557915 -4.430006 17.313079
+   scf:    8     -917.845133     -921.865785     -921.865786  1.527714 -4.783251  3.161036
+   scf:    9     -922.158540     -922.021951     -922.021957  0.044795 -4.731955  2.340079
+   scf:   10     -921.167852     -921.974196     -921.975963  0.289476 -4.588746  2.093074
+   scf:   11     -922.061671     -922.195239     -922.195366  0.199938 -4.662193  0.828500
+   scf:   12     -922.226927     -922.215191     -922.215440  0.029475 -4.645225  0.588364
+   scf:   13     -922.223247     -922.220951     -922.221323  0.015740 -4.634839  0.515776
+   scf:   14     -922.226509     -922.223858     -922.224275  0.003869 -4.632191  0.468164
+   scf:   15     -922.235850     -922.232081     -922.232732  0.014960 -4.622502  0.323232
+   scf:   16     -922.237213     -922.234866     -922.235567  0.008386 -4.622027  0.321102
+   scf:   17     -922.238969     -922.237891     -922.238669  0.019578 -4.623182  0.267833
+   scf:   18     -922.239434     -922.238729     -922.239497  0.004210 -4.625150  0.219152
+   scf:   19     -922.240409     -922.239842     -922.240589  0.006906 -4.630042  0.123937
+   scf:   20     -922.240646     -922.240263     -922.241012  0.002451 -4.631847  0.107400
+   scf:   21     -922.241666     -922.241077     -922.241849  0.006092 -4.636520  0.101197
+   scf:   22     -922.241590     -922.241350     -922.242145  0.002937 -4.638230  0.095778
+   scf:   23     -922.241824     -922.241618     -922.242458  0.004639 -4.640632  0.083847
+   scf:   24     -922.241732     -922.241678     -922.242535  0.001509 -4.641436  0.077736
+   scf:   25     -922.241802     -922.241748     -922.242637  0.002473 -4.643090  0.066593
+   scf:   26     -922.241786     -922.241768     -922.242672  0.000917 -4.644088  0.061431
+   scf:   27     -922.241808     -922.241797     -922.242745  0.002588 -4.647549  0.045493
+   scf:   28     -922.241791     -922.241797     -922.242772  0.001259 -4.650078  0.036974
+   scf:   29     -922.241692     -922.241754     -922.242791  0.002310 -4.656054  0.037690
+   scf:   30     -922.241676     -922.241717     -922.242789  0.000752 -4.659655  0.035589
+   scf:   31     -922.241586     -922.241655     -922.242775  0.000917 -4.664811  0.030401
+   scf:   32     -922.241606     -922.241631     -922.242773  0.000363 -4.667184  0.030077
+   scf:   33     -922.241576     -922.241605     -922.242776  0.000539 -4.670135  0.027671
+   scf:   34     -922.241590     -922.241598     -922.242782  0.000478 -4.671362  0.024737
+   scf:   35     -922.241582     -922.241591     -922.242793  0.000767 -4.672817  0.019356
+   scf:   36     -922.241590     -922.241591     -922.242801  0.000436 -4.673292  0.016413
+   scf:   37     -922.241591     -922.241591     -922.242810  0.000625 -4.673753  0.014930
+   scf:   38     -922.241596     -922.241594     -922.242814  0.000312 -4.673808  0.013620
+   scf:   39     -922.241602     -922.241599     -922.242820  0.000481 -4.673764  0.012465
+   scf:   40     -922.241608     -922.241603     -922.242822  0.000248 -4.673632  0.012504
+   scf:   41     -922.241619     -922.241612     -922.242825  0.000378 -4.673341  0.011641
+   scf:   42     -922.241624     -922.241618     -922.242826  0.000204 -4.673119  0.010292
+   scf:   43     -922.241637     -922.241628     -922.242826  0.000278 -4.672768  0.008888
+   scf:   44     -922.241640     -922.241634     -922.242826  0.000121 -4.672567  0.009549
+   scf:   45     -922.241651     -922.241643     -922.242826  0.000134 -4.672292  0.009935
+   scf:   46     -922.241652     -922.241647     -922.242826  0.000064 -4.672154  0.009667
+   scf:   47     -922.241661     -922.241654     -922.242826  0.000142 -4.671951  0.008883
+   scf:   48     -922.241662     -922.241659     -922.242826  0.000117 -4.671843  0.008110
+   scf:   49     -922.241672     -922.241665     -922.242827  0.000220 -4.671664  0.006540
+   scf:   50     -922.241673     -922.241669     -922.242827  0.000154 -4.671549  0.005316
+   scf:   51     -922.241681     -922.241675     -922.242828  0.000236 -4.671368  0.004592
+   scf:   52     -922.241682     -922.241679     -922.242828  0.000131 -4.671250  0.004350
+   scf:   53     -922.241685     -922.241682     -922.242829  0.000128 -4.671103  0.003579
+   scf:   54     -922.241685     -922.241683     -922.242829  0.000064 -4.671022  0.002782
+   scf:   55     -922.241685     -922.241684     -922.242829  0.000063 -4.670933  0.001798
+   scf:   56     -922.241684     -922.241684     -922.242829  0.000036 -4.670885  0.001439
+   scf:   57     -922.241683     -922.241683     -922.242829  0.000050 -4.670822  0.001412
+   scf:   58     -922.241682     -922.241683     -922.242829  0.000040 -4.670782  0.001346
+   scf:   59     -922.241681     -922.241682     -922.242829  0.000068 -4.670713  0.001205
+   scf:   60     -922.241680     -922.241681     -922.242829  0.000049 -4.670659  0.001128
+   scf:   61     -922.241677     -922.241679     -922.242830  0.000083 -4.670557  0.001436
+   scf:   62     -922.241676     -922.241678     -922.242830  0.000060 -4.670471  0.001554
+   scf:   63     -922.241673     -922.241675     -922.242830  0.000073 -4.670348  0.001525
+   scf:   64     -922.241673     -922.241674     -922.242830  0.000035 -4.670268  0.001318
+   scf:   65     -922.241672     -922.241673     -922.242830  0.000019 -4.670197  0.000965
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000194467
+max |H_out - H_in|      (eV) :     0.0009654294
+SCF cycle converged after 65 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -922.2417
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.011385    0.005372    0.006888
+----------------------------------------
+   Max    2.953900
+   Res    1.732769    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    2.953900    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -1.99       -0.16       -0.42        0.03        0.26       -0.48
+(Free)E + p*V (eV/cell)     -917.9561
+Target enthalpy (eV/cell)     -922.2428
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.000219   -0.000007    0.000179
+        -0.000007    0.000309    0.000377
+         0.000179    0.000377    0.000346
+
+siesta: Pressure (static):         -0.23274421  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.001244   -0.000299    0.000159
+        -0.000299   -0.000099    0.000016
+         0.000159    0.000016   -0.000264
+
+siesta: Pressure (total):          0.85850443  kBar
+
+siesta: Temp_ion =   19716.138 K
+
+                     ====================================
+                        Begin MD step =     20
+                     ====================================
+
+outcell: Unit cell vectors (Ang):
+       20.000000    0.000000    0.000000
+        0.000000   20.000000    0.000000
+        0.000000    0.000000   20.000000
+
+outcell: Cell vector modules (Ang)   :   20.000000   20.000000   20.000000
+outcell: Cell angles (23,13,12) (deg):     90.0000     90.0000     90.0000
+outcell: Cell volume (Ang**3)        :   8000.0000
+<dSpData1D:S at geom step 20
+  <sparsity:sparsity for geom step 20
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 7>
+  <dData1D:(new from dSpData1D) n=676, refcount: 1>
+refcount: 1>
+new_DM -- step:    20
+Re-using DM from previous geometries...
+Number of DMs in history: 1
+ DM extrapolation coefficients: 
+1   1.00000
+New DM after history re-use:
+<dSpData2D:SpM extrapolated using coords
+  <sparsity:sparsity for geom step 20
+    nrows_g=26 nrows=26 sparsity=1.0000 nnzs=676, refcount: 9>
+  <dData2D:(temp array for extrapolation) n=676 m=1, refcount: 1>
+refcount: 1>
+Note: For starting DM, Qtot, Tr[D*S] =         14.00000000         13.95536010
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+InitMesh: MESH = 216 x 216 x 216 = 10077696
+InitMesh: Mesh cutoff (required, used) =   300.000   322.366 Ry
+New grid distribution [1]: sub = 2
+
+        iscf     Eharris(eV)        E_KS(eV)     FreeEng(eV)     dDmax    Ef(eV) dHmax(eV)
+   scf:    1     -871.522404     -905.416977     -905.417676  1.668957 -4.794569 17.558963
+   scf:    2     -789.417150     -884.547019     -884.547019  1.934729 -7.983025 39.189681
+   scf:    3     -935.991634     -913.993284     -913.993284  0.852425 -5.766613 16.332218
+   scf:    4     -781.684550     -883.555334     -883.555334  2.048373 -2.711303 30.805884
+   scf:    5     -899.569478     -919.204161     -919.204161  1.989322 -5.841938  8.977282
+   scf:    6     -922.703413     -921.322899     -921.322899  0.237988 -5.374645  3.800374
+   scf:    7     -907.554524     -917.841901     -917.882183  0.792267 -5.075469  8.693791
+   scf:    8     -920.228456     -921.664975     -921.665015  0.768910 -5.293221  2.081059
+   scf:    9     -921.827243     -921.759859     -921.760122  0.047153 -5.253695  1.218706
+   scf:   10     -921.789792     -921.805955     -921.809288  0.072500 -5.196365  1.091746
+   scf:   11     -921.849838     -921.828847     -921.832721  0.026842 -5.195613  0.918071
+   scf:   12     -921.919850     -921.895046     -921.902942  0.144140 -5.189017  0.264072
+   scf:   13     -921.897869     -921.896526     -921.905171  0.004395 -5.187987  0.210006
+   scf:   14     -921.902713     -921.900702     -921.912621  0.019623 -5.185295  0.179988
+   scf:   15     -921.901851     -921.901312     -921.913006  0.002850 -5.186266  0.161865
+   scf:   16     -921.903080     -921.902232     -921.914515  0.005994 -5.186705  0.158176
+   scf:   17     -921.901146     -921.901700     -921.913637  0.003247 -5.186334  0.160726
+   scf:   18     -921.902875     -921.902305     -921.914646  0.004221 -5.186640  0.158232
+   scf:   19     -921.900714     -921.901533     -921.913390  0.004925 -5.186130  0.161761
+   scf:   20     -921.902153     -921.901849     -921.913923  0.002424 -5.186182  0.160819
+   scf:   21     -921.900261     -921.901090     -921.912672  0.005692 -5.186116  0.162763
+   scf:   22     -921.901013     -921.901052     -921.912608  0.000633 -5.186218  0.162338
+   scf:   23     -921.901614     -921.901382     -921.913169  0.004270 -5.188220  0.150867
+   scf:   24     -921.904547     -921.903010     -921.916009  0.006733 -5.191401  0.129530
+   scf:   25     -921.908187     -921.906192     -921.923600  0.021056 -5.199436  0.108798
+   scf:   26     -921.905260     -921.906157     -921.926539  0.015197 -5.204520  0.140095
+   scf:   27     -921.907689     -921.906971     -921.926512  0.004248 -5.204078  0.109511
+   scf:   28     -921.908195     -921.907632     -921.926579  0.004283 -5.204086  0.083219
+   scf:   29     -921.907546     -921.907594     -921.926826  0.001944 -5.204670  0.086028
+   scf:   30     -921.907708     -921.907659     -921.927065  0.002975 -5.205439  0.081563
+   scf:   31     -921.907713     -921.907686     -921.927073  0.000322 -5.205505  0.079946
+   scf:   32     -921.907553     -921.907621     -921.927174  0.000852 -5.205766  0.081773
+   scf:   33     -921.906538     -921.907129     -921.927840  0.006777 -5.208541  0.079623
+   scf:   34     -921.905513     -921.906381     -921.928243  0.007979 -5.212592  0.059386
+   scf:   35     -921.905117     -921.905784     -921.928299  0.005868 -5.216384  0.042696
+   scf:   36     -921.905769     -921.905784     -921.928301  0.001532 -5.217887  0.025616
+   scf:   37     -921.906035     -921.905911     -921.928315  0.000720 -5.218330  0.017037
+   scf:   38     -921.906123     -921.906018     -921.928327  0.000490 -5.218649  0.013964
+   scf:   39     -921.906255     -921.906137     -921.928342  0.000541 -5.219060  0.013087
+   scf:   40     -921.906804     -921.906473     -921.928381  0.001534 -5.220447  0.011221
+   scf:   41     -921.907489     -921.906988     -921.928417  0.002785 -5.223126  0.011498
+   scf:   42     -921.907234     -921.907112     -921.928421  0.001038 -5.224182  0.009665
+   scf:   43     -921.907025     -921.907068     -921.928423  0.000237 -5.224175  0.008652
+   scf:   44     -921.907038     -921.907053     -921.928423  0.000100 -5.224281  0.007977
+   scf:   45     -921.907030     -921.907041     -921.928423  0.000068 -5.224357  0.007550
+   scf:   46     -921.906981     -921.907011     -921.928424  0.000180 -5.224643  0.006372
+   scf:   47     -921.906903     -921.906957     -921.928425  0.000331 -5.225381  0.006209
+   scf:   48     -921.906821     -921.906889     -921.928426  0.000442 -5.226684  0.004867
+   scf:   49     -921.906858     -921.906874     -921.928426  0.000190 -5.227359  0.003000
+   scf:   50     -921.906884     -921.906879     -921.928426  0.000049 -5.227603  0.002543
+   scf:   51     -921.906894     -921.906886     -921.928426  0.000047 -5.227686  0.002552
+   scf:   52     -921.906901     -921.906894     -921.928426  0.000058 -5.227740  0.002503
+   scf:   53     -921.906908     -921.906901     -921.928426  0.000064 -5.227788  0.002395
+   scf:   54     -921.906917     -921.906909     -921.928426  0.000072 -5.227846  0.002194
+   scf:   55     -921.906926     -921.906917     -921.928426  0.000061 -5.227911  0.001904
+   scf:   56     -921.906937     -921.906927     -921.928427  0.000067 -5.227994  0.001498
+   scf:   57     -921.906946     -921.906936     -921.928427  0.000064 -5.228085  0.001116
+   scf:   58     -921.906953     -921.906945     -921.928427  0.000054 -5.228178  0.001016
+   scf:   59     -921.906956     -921.906950     -921.928427  0.000037 -5.228262  0.000864
+
+SCF Convergence by DM+H criterion
+max |DM_out - DM_in|         :     0.0000366084
+max |H_out - H_in|      (eV) :     0.0008638321
+SCF cycle converged after 59 iterations
+
+Using DM_out to compute the final energy and forces
+No. of atoms with KB's overlaping orbs in proc 0. Max # of overlaps:       4      26
+
+siesta: E_KS(eV) =             -921.9070
+
+siesta: Atomic forces (eV/Ang):
+----------------------------------------
+   Tot   -0.004553    0.012236    0.002627
+----------------------------------------
+   Max    3.403767
+   Res    1.524821    sqrt( Sum f_i^2 / 3N )
+----------------------------------------
+   Max    3.403767    constrained
+
+Stress tensor Voigt[x,y,z,yz,xz,xy] (kbar):       -1.99       -0.18       -0.02        0.11        0.22       -0.64
+(Free)E + p*V (eV/cell)     -918.2814
+Target enthalpy (eV/cell)     -921.9284
+
+siesta: Stress tensor (static) (eV/Ang**3):
+        -0.000165   -0.000145    0.000065
+        -0.000145    0.000201    0.000321
+         0.000065    0.000321    0.000508
+
+siesta: Pressure (static):         -0.29039248  kBar
+
+siesta: Stress tensor (total) (eV/Ang**3):
+        -0.001240   -0.000399    0.000135
+        -0.000399   -0.000115    0.000070
+         0.000135    0.000070   -0.000012
+
+siesta: Pressure (total):          0.73039750  kBar
+
+siesta: Temp_ion =   18833.017 K
+
+coxmol: Writing XMOL coordinates into file xoc.xyz                                                                                                                                                                                                                             
+
+siesta: Program's energy decomposition (eV):
+siesta: Ebs     =      -188.269139
+siesta: Eions   =      1373.261630
+siesta: Ena     =       215.559731
+siesta: Ekin    =       596.314441
+siesta: Enl     =      -127.799368
+siesta: Eso     =         0.000000
+siesta: Edftu   =         0.000000
+siesta: DEna    =         0.611941
+siesta: DUscf   =         1.775993
+siesta: DUext   =         0.000000
+siesta: Ex      =      -220.296294
+siesta: Ec      =       -14.811764
+siesta: Exc     =      -235.108058
+siesta: EbV     =         0.000000
+siesta: eta*DQ  =         0.000000
+siesta: Emadel  =         0.000000
+siesta: Emeta   =         0.000000
+siesta: Emolmec =         0.000000
+siesta: Ekinion =         7.303067
+siesta: Eharris =      -914.603889
+siesta: Etot    =      -914.603883
+siesta: FreeEng =      -914.625359
+
+siesta: Final energy (eV):
+siesta:  Band Struct. =    -188.269139
+siesta:       Kinetic =     596.314441
+siesta:       Hartree =    1131.275278
+siesta:         Edftu =       0.000000
+siesta:       Eso     =       0.000000
+siesta:    Ext. field =       0.000000
+siesta:         Exch. =    -220.296294
+siesta:         Corr. =     -14.811764
+siesta:     Bulk bias =       0.000000
+siesta:   Exch.-corr. =    -235.108058
+siesta:  Ion-electron =   -2783.386375
+siesta:       Ion-ion =     368.997764
+siesta:       Ekinion =       7.303067
+siesta: D3 dispersion =       0.000000
+siesta:         Total =    -914.603883
+siesta:         Fermi =      -5.228262
+
+siesta: Atomic forces (eV/Ang):
+siesta:      1   -1.295039   -1.240661   -0.495712
+siesta:      2    3.403767    0.429318    0.361672
+siesta:      3   -0.895617    1.588678    1.957073
+siesta:      4   -1.217663   -0.765099   -1.820407
+siesta: ----------------------------------------
+siesta:    Tot   -0.004553    0.012236    0.002627
+
+siesta: Stress tensor (static) (eV/Ang**3):
+siesta:    -0.000165   -0.000145    0.000065
+siesta:    -0.000145    0.000201    0.000321
+siesta:     0.000065    0.000321    0.000508
+
+siesta: Cell volume =       8000.000000 Ang**3
+
+siesta: Pressure (static):
+siesta:                Solid            Molecule  Units
+siesta:          -0.00000197         -0.00000000  Ry/Bohr**3
+siesta:          -0.00018125         -0.00000022  eV/Ang**3
+siesta:          -0.29039248         -0.00034449  kBar
+
+Basis Enthalpy Calculation:
+    Basis Pressure for species 1(O) :      0.0200000 GPa
+    Basis Pressure for species 2(H) :      0.0200000 GPa
+
+    Orbital volume contribution        =           0.196387 eV
+    (Free)E + p_basis*V_orbitals       =        -921.732040 eV
+    (Free)Eharris+ p_basis*V_orbitals  =        -921.732046 eV
+WARNING: BASIS_ENTHALPY and BASIS_HARRIS_ENTHALPY files are deprecated. They will be removed in future releases.
+Please use system_label.BASIS_ENTHALPY in your scripts instead.
+
+siesta: Electric dipole (a.u.)  =    0.726553   -0.200522    0.016691
+siesta: Electric dipole (Debye) =    1.846712   -0.509677    0.042423
+
+cite: Please indicate the Siesta version in published work: 5.4.2
+cite: This calculation has made use of features in the following articles
+cite: which we encourage you to cite in published work.
+cite: (Please see "xoc.bib" for a BibTeX file.)
+        Primary SIESTA paper
+          DOI: www.doi.org/10.1088/0953-8984/14/11/302
+        PSML pseudopotential format
+          DOI: www.doi.org/10.1016/j.cpc.2018.02.011
+
+
+timer: Elapsed wall time (sec) =    1395.115
+timer: CPU execution times (sec):
+
+Routine            Calls   Time/call    Tot.time        %
+siesta                 1    1394.374    1394.374   100.00
+Setup                  1       0.104       0.104     0.01
+bands                  1       0.000       0.000     0.00
+KSV_init               1       0.000       0.000     0.00
+IterGeom              20      69.713    1394.257    99.99
+geom_init             20       2.081      41.623     2.99
+state_init            20       0.009       0.175     0.01
+hsparse               20       0.000       0.001     0.00
+overlap               20       0.000       0.003     0.00
+Setup_H0              20       0.923      18.461     1.32
+naefs                 40       0.000       0.001     0.00
+dnaefs                20       0.000       0.000     0.00
+two-body              20       0.000       0.000     0.00
+MolMec                40       0.000       0.000     0.00
+kinefsm               40       0.000       0.006     0.00
+nlefsm                40       0.000       0.013     0.00
+DHSCF_Init            20       0.923      18.452     1.32
+DHSCF1                20       0.043       0.870     0.06
+InitMesh              20       0.043       0.870     0.06
+INITMESH              20       0.000       0.000     0.00
+DHSCF2                20       0.879      17.582     1.26
+REMESH                20       0.013       0.265     0.02
+REORD               2684       0.013      35.402     2.54
+PHION                 20       0.178       3.562     0.26
+COMM_BSC            4828       0.009      43.653     3.13
+POISON              1212       0.553     670.163    48.06
+fft                 2424       0.218     528.788    37.92
+setup_H             1172       1.146    1343.415    96.35
+DHSCF               1192       1.142    1361.622    97.65
+DHSCF3              1192       1.135    1352.809    97.02
+rhoofd              1192       0.032      38.113     2.73
+XC                  1192       0.316     376.817    27.02
+GXC-CellXC          1192       0.261     310.955    22.30
+gridxc@cellXC       1192       0.261     310.947    22.30
+vmat                1192       0.021      25.386     1.82
+IterSCF             1152       1.146    1320.762    94.72
+compute_dm          1152       0.000       0.163     0.01
+diagon              1152       0.000       0.159     0.01
+r-eigvec            1152       0.000       0.130     0.01
+r-buildHS           1152       0.000       0.003     0.00
+rdiag               1152       0.000       0.125     0.01
+rdiag1              1152       0.000       0.010     0.00
+rdiag2              1152       0.000       0.010     0.00
+rdiag3              1152       0.000       0.085     0.01
+rdiag4              1152       0.000       0.011     0.00
+r-buildD            1152       0.000       0.017     0.00
+MIXER               1132       0.000       0.017     0.00
+PostSCF               20       1.592      31.849     2.28
+FINAL_HF              20       1.592      31.848     2.28
+DHSCF4                20       0.441       8.812     0.63
+dfscf                 20       0.225       4.505     0.32
+overfsm               20       0.000       0.004     0.00
+writeHSX              20       0.000       0.002     0.00
+state_analysis        20       0.000       0.003     0.00
+siesta_move           20       0.000       0.006     0.00
+Analysis               1       0.000       0.000     0.00
+optical                1       0.000       0.000     0.00
+  
+
+>> End of run:   5-APR-2026  13:08:03
+Job completed
+Job completed

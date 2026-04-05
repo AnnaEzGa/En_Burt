@@ -1,0 +1,14 @@
+Neighbors of:     1 O at:  -6.0132 -0.2551  0.0480
+    2 O                     1.3874  Ang. Really at:  -3.4439  0.2579 -0.0467
+    3 H                     2.8667  Ang. Really at:  -0.6295 -0.3868 -0.5396
+Neighbors of:     2 O at:  -3.4439  0.2579 -0.0467
+    1 O                     1.3874  Ang. Really at:  -6.0132 -0.2551  0.0480
+    3 H                     1.5500  Ang. Really at:  -0.6295 -0.3868 -0.5396
+    4 H                     1.9939  Ang. Really at:   0.2815  0.3377  0.5117
+Neighbors of:     3 H at:  -0.6295 -0.3868 -0.5396
+    4 H                     0.8300  Ang. Really at:   0.2815  0.3377  0.5117
+    2 O                     1.5500  Ang. Really at:  -3.4439  0.2579 -0.0467
+    1 O                     2.8667  Ang. Really at:  -6.0132 -0.2551  0.0480
+Neighbors of:     4 H at:   0.2815  0.3377  0.5117
+    3 H                     0.8300  Ang. Really at:  -0.6295 -0.3868 -0.5396
+    2 O                     1.9939  Ang. Really at:  -3.4439  0.2579 -0.0467
